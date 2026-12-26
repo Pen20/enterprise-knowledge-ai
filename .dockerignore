@@ -1,0 +1,12 @@
+**
+!Dockerfile
+!requirements.runtime.txt
+!src/
+!src/**
+!apps/
+!apps/**
+**/__pycache__
+**/*.pyc
+**/.env
+**/.env.*
+**/secrets.toml

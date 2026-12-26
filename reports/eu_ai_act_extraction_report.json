@@ -1,0 +1,246 @@
+{
+  "inventory_total": 313,
+  "extracted_total": 313,
+  "failed_total": 0,
+  "is_complete": true,
+  "counts": {
+    "pass": 15,
+    "warn": 3,
+    "fail": 0
+  },
+  "checks": [
+    {
+      "name": "no_duplicate_records",
+      "severity": "pass",
+      "detail": "No duplicate unit_id in the dataset.",
+      "offenders": [],
+      "offender_count": 0
+    },
+    {
+      "name": "every_inventory_entry_accounted_for",
+      "severity": "pass",
+      "detail": "Every inventory entry has a record or a recorded failure.",
+      "offenders": [],
+      "offender_count": 0
+    },
+    {
+      "name": "no_records_outside_inventory",
+      "severity": "pass",
+      "detail": "No extracted record lies outside the inventory.",
+      "offenders": [],
+      "offender_count": 0
+    },
+    {
+      "name": "no_slug_both_extracted_and_failed",
+      "severity": "warn",
+      "detail": "54 units appear in both datasets. Re-run resolved failures are expected; stale failure rows should be pruned.",
+      "offenders": [
+        "article-104",
+        "article-106",
+        "article-109",
+        "article-112",
+        "article-16",
+        "article-20",
+        "article-24",
+        "article-32",
+        "article-35",
+        "article-38",
+        "article-46",
+        "article-49",
+        "article-60",
+        "article-80",
+        "article-83",
+        "article-86",
+        "article-89",
+        "article-91",
+        "article-94",
+        "article-96",
+        "recital-102",
+        "recital-117",
+        "recital-120",
+        "recital-122",
+        "recital-13",
+        "recital-132",
+        "recital-147",
+        "recital-150",
+        "recital-153",
+        "recital-16",
+        "recital-168",
+        "recital-18",
+        "recital-2",
+        "recital-23",
+        "recital-25",
+        "recital-28",
+        "recital-31",
+        "recital-34",
+        "recital-37",
+        "recital-43",
+        "recital-46",
+        "recital-49",
+        "recital-5",
+        "recital-52",
+        "recital-55",
+        "recital-58",
+        "recital-61",
+        "recital-64",
+        "recital-67",
+        "recital-8"
+      ],
+      "offender_count": 54
+    },
+    {
+      "name": "no_unresolved_failures",
+      "severity": "pass",
+      "detail": "No unresolved extraction failures.",
+      "offenders": [],
+      "offender_count": 0
+    },
+    {
+      "name": "count_article",
+      "severity": "pass",
+      "detail": "article: 119/119.",
+      "offenders": [],
+      "offender_count": 0
+    },
+    {
+      "name": "count_recital",
+      "severity": "pass",
+      "detail": "recital: 180/180.",
+      "offenders": [],
+      "offender_count": 0
+    },
+    {
+      "name": "count_annex",
+      "severity": "pass",
+      "detail": "annex: 14/14.",
+      "offenders": [],
+      "offender_count": 0
+    },
+    {
+      "name": "no_empty_text",
+      "severity": "pass",
+      "detail": "Every record carries non-empty source text.",
+      "offenders": [],
+      "offender_count": 0
+    },
+    {
+      "name": "text_sha256_matches",
+      "severity": "pass",
+      "detail": "Every text_sha256 recomputes correctly.",
+      "offenders": [],
+      "offender_count": 0
+    },
+    {
+      "name": "no_website_summary_in_text",
+      "severity": "pass",
+      "detail": "No website explanatory Summary appears in legal text.",
+      "offenders": [],
+      "offender_count": 0
+    },
+    {
+      "name": "no_amendment_badge_in_source_text",
+      "severity": "pass",
+      "detail": "No editorial amendment badge is present as source text.",
+      "offenders": [],
+      "offender_count": 0
+    },
+    {
+      "name": "block_counts_consistent",
+      "severity": "pass",
+      "detail": "Block counters agree with the stored blocks.",
+      "offenders": [],
+      "offender_count": 0
+    },
+    {
+      "name": "title_matches_inventory",
+      "severity": "pass",
+      "detail": "Page titles agree with the inventory.",
+      "offenders": [],
+      "offender_count": 0
+    },
+    {
+      "name": "unit_type_matches_inventory",
+      "severity": "pass",
+      "detail": "Unit types agree with the inventory.",
+      "offenders": [],
+      "offender_count": 0
+    },
+    {
+      "name": "provenance_present",
+      "severity": "pass",
+      "detail": "Every record carries URL, timestamp and HTML checksum.",
+      "offenders": [],
+      "offender_count": 0
+    },
+    {
+      "name": "source_version_verified",
+      "severity": "warn",
+      "detail": "313 records carry an unverified source version. The AI Act Explorer publishes no consolidation date; verifying it requires an independent cross-reference and owner approval.",
+      "offenders": [
+        "article-1",
+        "article-2",
+        "article-3",
+        "article-4",
+        "article-4a",
+        "article-5",
+        "article-6",
+        "article-7",
+        "article-8",
+        "article-9",
+        "article-10",
+        "article-11",
+        "article-12",
+        "article-13",
+        "article-14",
+        "article-15",
+        "article-17",
+        "article-18",
+        "article-19",
+        "article-21",
+        "article-22",
+        "article-23",
+        "article-25",
+        "article-26",
+        "article-27",
+        "article-28",
+        "article-29",
+        "article-30",
+        "article-31",
+        "article-33",
+        "article-34",
+        "article-36",
+        "article-37",
+        "article-39",
+        "article-40",
+        "article-41",
+        "article-42",
+        "article-43",
+        "article-44",
+        "article-45",
+        "article-47",
+        "article-48",
+        "article-50",
+        "article-51",
+        "article-52",
+        "article-53",
+        "article-54",
+        "article-55",
+        "article-56",
+        "article-57"
+      ],
+      "offender_count": 313
+    },
+    {
+      "name": "records_without_warnings",
+      "severity": "warn",
+      "detail": "4 records carry non-fatal warnings; these are retained deliberately and listed in the report.",
+      "offenders": [
+        "annex-1",
+        "annex-8",
+        "article-1",
+        "article-10"
+      ],
+      "offender_count": 4
+    }
+  ]
+}

@@ -1,0 +1,41 @@
+# Claude-specific files
+CLAUDE.md
+CLAUDE.local.md
+**/CLAUDE.md
+**/CLAUDE.local.md
+.claude/
+**/.claude/
+.claude.json
+.claude.json.backup
+
+# Secrets
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# Python
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.ruff_cache/
+
+# JavaScript
+node_modules/
+.next/
+
+# Data and generated artifacts
+data/raw/
+data/processed/
+data/private/
+reports/local/
+storage/
+*.db
+*.sqlite3
+
+# Additional publication safeguards
+.streamlit/secrets.toml
+data/derived/
+*.log

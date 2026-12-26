@@ -1,0 +1,63 @@
+name: enterprise-knowledge-mvp
+
+services:
+
+  api:
+    image: enterprise-knowledge-ai:mvp
+
+    build:
+      context: .
+      dockerfile: Dockerfile
+
+    network_mode: host
+
+    volumes:
+      - ./data/derived/mvp_v1:/app/data/derived/mvp_v1:ro
+
+    command:
+      - python
+      - -m
+      - uvicorn
+      - apps.api.main:app
+      - --host
+      - "127.0.0.1"
+      - --port
+      - "8091"
+      - --workers
+      - "1"
+
+    healthcheck:
+      test:
+        - CMD
+        - python
+        - -c
+        - "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8091/health', timeout=5)"
+      interval: 30s
+      timeout: 10s
+      retries: 5
+      start_period: 30s
+
+  frontend:
+    image: enterprise-knowledge-ai:mvp
+
+    network_mode: host
+
+    depends_on:
+      api:
+        condition: service_healthy
+
+    command:
+      - python
+      - -m
+      - streamlit
+      - run
+      - apps/web/streamlit_app.py
+      - --server.address
+      - "127.0.0.1"
+      - --server.port
+      - "8501"
+      - --server.headless
+      - "true"
+      - --browser.gatherUsageStats
+      - "false"
+

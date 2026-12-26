@@ -1,0 +1,1567 @@
+[
+  {
+    "unit_type": "article",
+    "title": "Article 1: Subject matter'",
+    "source_url": "https://ai-act-service-desk.ec.europa.eu/en/ai-act/article-1"
+  },
+  {
+    "unit_type": "article",
+    "title": "Article 2: Scope",
+    "source_url": "https://ai-act-service-desk.ec.europa.eu/en/ai-act/article-2"
+  },
+  {
+    "unit_type": "article",
+    "title": "Article 3: Definitions",
+    "source_url": "https://ai-act-service-desk.ec.europa.eu/en/ai-act/article-3"
+  },
+  {
+    "unit_type": "article",
+    "title": "Article 4: AI literacy",
+    "source_url": "https://ai-act-service-desk.ec.europa.eu/en/ai-act/article-4"
+  },
+  {
+    "unit_type": "article",
+    "title": "Article 4a: Processing of special categories of personal data for bias detection and correction",
+    "source_url": "https://ai-act-service-desk.ec.europa.eu/en/ai-act/article-4a"
+  },
+  {
+    "unit_type": "article",
+    "title": "Article 5: Prohibited AI practices",
+    "source_url": "https://ai-act-service-desk.ec.europa.eu/en/ai-act/article-5"
+  },
+  {
+    "unit_type": "article",
+    "title": "Article 6: Classification rules for high-risk AI systems",
+    "source_url": "https://ai-act-service-desk.ec.europa.eu/en/ai-act/article-6"
+  },
+  {
+    "unit_type": "article",
+    "title": "Article 7: Amendments to Annex III",
+    "source_url": "https://ai-act-service-desk.ec.europa.eu/en/ai-act/article-7"
+  },
+  {
+    "unit_type": "article",
+    "title": "Article 8: Compliance with the requirements",
+    "source_url": "https://ai-act-service-desk.ec.europa.eu/en/ai-act/article-8"
+  },
+  {
+    "unit_type": "article",
+    "title": "Article 9: Risk management system",
+    "source_url": "https://ai-act-service-desk.ec.europa.eu/en/ai-act/article-9"
+  },
+  {
+    "unit_type": "article",
+    "title": "Article 10: Data and data governance",
+    "source_url": "https://ai-act-service-desk.ec.europa.eu/en/ai-act/article-10"
+  },
+  {
+    "unit_type": "article",
+    "title": "Article 11: Technical documentation",
+    "source_url": "https://ai-act-service-desk.ec.europa.eu/en/ai-act/article-11"
+  },
+  {
+    "unit_type": "article",
+    "title": "Article 12: Record-keeping",
+    "source_url": "https://ai-act-service-desk.ec.europa.eu/en/ai-act/article-12"
+  },
+  {
+    "unit_type": "article",
+    "title": "Article 13: Transparency and provision of information to deployers",
+    "source_url": "https://ai-act-service-desk.ec.europa.eu/en/ai-act/article-13"
+  },
+  {
+    "unit_type": "article",
+    "title": "Article 14: Human oversight",
+    "source_url": "https://ai-act-service-desk.ec.europa.eu/en/ai-act/article-14"
+  },
+  {
+    "unit_type": "article",
+    "title": "Article 15: Accuracy, robustness and cybersecurity",
+    "source_url": "https://ai-act-service-desk.ec.europa.eu/en/ai-act/article-15"
+  },
+  {
+    "unit_type": "article",
+    "title": "Article 16: Obligations of providers of high-risk AI systems",
+    "source_url": "https://ai-act-service-desk.ec.europa.eu/en/ai-act/article-16"
+  },
+  {
+    "unit_type": "article",
+    "title": "Article 17: Quality management system",
+    "source_url": "https://ai-act-service-desk.ec.europa.eu/en/ai-act/article-17"
+  },
+  {
+    "unit_type": "article",
+    "title": "Article 18: Documentation keeping",
+    "source_url": "https://ai-act-service-desk.ec.europa.eu/en/ai-act/article-18"
+  },
+  {
+    "unit_type": "article",
+    "title": "Article 19: Automatically generated logs",
+    "source_url": "https://ai-act-service-desk.ec.europa.eu/en/ai-act/article-19"
+  },
+  {
+    "unit_type": "article",
+    "title": "Article 20: Corrective actions and duty of information",
+    "source_url": "https://ai-act-service-desk.ec.europa.eu/en/ai-act/article-20"
+  },
+  {
+    "unit_type": "article",
+    "title": "Article 21: Cooperation with competent authorities",
+    "source_url": "https://ai-act-service-desk.ec.europa.eu/en/ai-act/article-21"
+  },
+  {
+    "unit_type": "article",
+    "title": "Article 22: Authorised representatives of providers of high-risk AI systems",
+    "source_url": "https://ai-act-service-desk.ec.europa.eu/en/ai-act/article-22"
+  },
+  {
+    "unit_type": "article",
+    "title": "Article 23: Obligations of importers",
+    "source_url": "https://ai-act-service-desk.ec.europa.eu/en/ai-act/article-23"
+  },
+  {
+    "unit_type": "article",
+    "title": "Article 24: Obligations of distributors",
+    "source_url": "https://ai-act-service-desk.ec.europa.eu/en/ai-act/article-24"
+  },
+  {
+    "unit_type": "article",
+    "title": "Article 25: Responsibilities along the AI value chain",
+    "source_url": "https://ai-act-service-desk.ec.europa.eu/en/ai-act/article-25"
+  },
+  {
+    "unit_type": "article",
+    "title": "Article 26: Obligations of deployers of high-risk AI systems",
+    "source_url": "https://ai-act-service-desk.ec.europa.eu/en/ai-act/article-26"
+  },
+  {
+    "unit_type": "article",
+    "title": "Article 27: Fundamental rights impact assessment for high-risk AI systems",
+    "source_url": "https://ai-act-service-desk.ec.europa.eu/en/ai-act/article-27"
+  },
+  {
+    "unit_type": "article",
+    "title": "Article 28: Notifying authorities",
+    "source_url": "https://ai-act-service-desk.ec.europa.eu/en/ai-act/article-28"
+  },
+  {
+    "unit_type": "article",
+    "title": "Article 29: Application of a conformity assessment body for notification",
+    "source_url": "https://ai-act-service-desk.ec.europa.eu/en/ai-act/article-29"
+  },
+  {
+    "unit_type": "article",
+    "title": "Article 30: Notification procedure",
+    "source_url": "https://ai-act-service-desk.ec.europa.eu/en/ai-act/article-30"
+  },
+  {
+    "unit_type": "article",
+    "title": "Article 31: Requirements relating to notified bodies",
+    "source_url": "https://ai-act-service-desk.ec.europa.eu/en/ai-act/article-31"
+  },
+  {
+    "unit_type": "article",
+    "title": "Article 32: Presumption of conformity with requirements relating to notified bodies",
+    "source_url": "https://ai-act-service-desk.ec.europa.eu/en/ai-act/article-32"
+  },
+  {
+    "unit_type": "article",
+    "title": "Article 33: Subsidiaries of notified bodies and subcontracting",
+    "source_url": "https://ai-act-service-desk.ec.europa.eu/en/ai-act/article-33"
+  },
+  {
+    "unit_type": "article",
+    "title": "Article 34: Operational obligations of notified bodies",
+    "source_url": "https://ai-act-service-desk.ec.europa.eu/en/ai-act/article-34"
+  },
+  {
+    "unit_type": "article",
+    "title": "Article 35: Identification numbers and lists of notified bodies",
+    "source_url": "https://ai-act-service-desk.ec.europa.eu/en/ai-act/article-35"
+  },
+  {
+    "unit_type": "article",
+    "title": "Article 36: Changes to notifications",
+    "source_url": "https://ai-act-service-desk.ec.europa.eu/en/ai-act/article-36"
+  },
+  {
+    "unit_type": "article",
+    "title": "Article 37: Challenge to the competence of notified bodies",
+    "source_url": "https://ai-act-service-desk.ec.europa.eu/en/ai-act/article-37"
+  },
+  {
+    "unit_type": "article",
+    "title": "Article 38: Coordination of notified bodies",
+    "source_url": "https://ai-act-service-desk.ec.europa.eu/en/ai-act/article-38"
+  },
+  {
+    "unit_type": "article",
+    "title": "Article 39: Conformity assessment bodies of third countries",
+    "source_url": "https://ai-act-service-desk.ec.europa.eu/en/ai-act/article-39"
+  },
+  {
+    "unit_type": "article",
+    "title": "Article 40: Harmonised standards and standardisation deliverables",
+    "source_url": "https://ai-act-service-desk.ec.europa.eu/en/ai-act/article-40"
+  },
+  {
+    "unit_type": "article",
+    "title": "Article 41: Common specifications",
+    "source_url": "https://ai-act-service-desk.ec.europa.eu/en/ai-act/article-41"
+  },
+  {
+    "unit_type": "article",
+    "title": "Article 42: Presumption of conformity with certain requirements",
+    "source_url": "https://ai-act-service-desk.ec.europa.eu/en/ai-act/article-42"
+  },
+  {
+    "unit_type": "article",
+    "title": "Article 43: Conformity assessment",
+    "source_url": "https://ai-act-service-desk.ec.europa.eu/en/ai-act/article-43"
+  },
+  {
+    "unit_type": "article",
+    "title": "Article 44: Certificates",
+    "source_url": "https://ai-act-service-desk.ec.europa.eu/en/ai-act/article-44"
+  },
+  {
+    "unit_type": "article",
+    "title": "Article 45: Information obligations of notified bodies",
+    "source_url": "https://ai-act-service-desk.ec.europa.eu/en/ai-act/article-45"
+  },
+  {
+    "unit_type": "article",
+    "title": "Article 46: Derogation from conformity assessment procedure",
+    "source_url": "https://ai-act-service-desk.ec.europa.eu/en/ai-act/article-46"
+  },
+  {
+    "unit_type": "article",
+    "title": "Article 47: EU declaration of conformity",
+    "source_url": "https://ai-act-service-desk.ec.europa.eu/en/ai-act/article-47"
+  },
+  {
+    "unit_type": "article",
+    "title": "Article 48: CE marking",
+    "source_url": "https://ai-act-service-desk.ec.europa.eu/en/ai-act/article-48"
+  },
+  {
+    "unit_type": "article",
+    "title": "Article 49: Registration",
+    "source_url": "https://ai-act-service-desk.ec.europa.eu/en/ai-act/article-49"
+  },
+  {
+    "unit_type": "article",
+    "title": "Article 50: Transparency obligations for providers and deployers of certain AI systems",
+    "source_url": "https://ai-act-service-desk.ec.europa.eu/en/ai-act/article-50"
+  },
+  {
+    "unit_type": "article",
+    "title": "Article 51: Classification of general-purpose AI models as general-purpose AI models with systemic risk",
+    "source_url": "https://ai-act-service-desk.ec.europa.eu/en/ai-act/article-51"
+  },
+  {
+    "unit_type": "article",
+    "title": "Article 52: Procedure",
+    "source_url": "https://ai-act-service-desk.ec.europa.eu/en/ai-act/article-52"
+  },
+  {
+    "unit_type": "article",
+    "title": "Article 53: Obligations for providers of general-purpose AI models",
+    "source_url": "https://ai-act-service-desk.ec.europa.eu/en/ai-act/article-53"
+  },
+  {
+    "unit_type": "article",
+    "title": "Article 54: Authorised representatives of providers of general-purpose AI models",
+    "source_url": "https://ai-act-service-desk.ec.europa.eu/en/ai-act/article-54"
+  },
+  {
+    "unit_type": "article",
+    "title": "Article 55: Obligations of providers of general-purpose AI models with systemic risk",
+    "source_url": "https://ai-act-service-desk.ec.europa.eu/en/ai-act/article-55"
+  },
+  {
+    "unit_type": "article",
+    "title": "Article 56: Codes of practice",
+    "source_url": "https://ai-act-service-desk.ec.europa.eu/en/ai-act/article-56"
+  },
+  {
+    "unit_type": "article",
+    "title": "Article 57: AI regulatory sandboxes",
+    "source_url": "https://ai-act-service-desk.ec.europa.eu/en/ai-act/article-57"
+  },
+  {
+    "unit_type": "article",
+    "title": "Article 58: Detailed arrangements for, and functioning of, AI regulatory sandboxes",
+    "source_url": "https://ai-act-service-desk.ec.europa.eu/en/ai-act/article-58"
+  },
+  {
+    "unit_type": "article",
+    "title": "Article 59: Further processing of personal data for developing certain AI systems in the public interest in the AI regulatory sandbox",
+    "source_url": "https://ai-act-service-desk.ec.europa.eu/en/ai-act/article-59"
+  },
+  {
+    "unit_type": "article",
+    "title": "Article 60: Testing of high-risk AI systems in real world conditions outside AI regulatory sandboxes",
+    "source_url": "https://ai-act-service-desk.ec.europa.eu/en/ai-act/article-60"
+  },
+  {
+    "unit_type": "article",
+    "title": "Article 60a: Testing of high-risk AI systems covered by Union harmonisation legislation listed in Section B of Annex I in real-world conditions outside AI regulatory sandboxes",
+    "source_url": "https://ai-act-service-desk.ec.europa.eu/en/ai-act/article-60a"
+  },
+  {
+    "unit_type": "article",
+    "title": "Article 61: Informed consent to participate in testing in real world conditions outside AI regulatory sandboxes",
+    "source_url": "https://ai-act-service-desk.ec.europa.eu/en/ai-act/article-61"
+  },
+  {
+    "unit_type": "article",
+    "title": "Article 62: Measures for providers and deployers, in particular SMEs, including start-ups",
+    "source_url": "https://ai-act-service-desk.ec.europa.eu/en/ai-act/article-62"
+  },
+  {
+    "unit_type": "article",
+    "title": "Article 63: Derogations for specific operators",
+    "source_url": "https://ai-act-service-desk.ec.europa.eu/en/ai-act/article-63"
+  },
+  {
+    "unit_type": "article",
+    "title": "Article 64: AI Office",
+    "source_url": "https://ai-act-service-desk.ec.europa.eu/en/ai-act/article-64"
+  },
+  {
+    "unit_type": "article",
+    "title": "Article 65: Establishment and structure of the European Artificial Intelligence Board",
+    "source_url": "https://ai-act-service-desk.ec.europa.eu/en/ai-act/article-65"
+  },
+  {
+    "unit_type": "article",
+    "title": "Article 66: Tasks of the Board",
+    "source_url": "https://ai-act-service-desk.ec.europa.eu/en/ai-act/article-66"
+  },
+  {
+    "unit_type": "article",
+    "title": "Article 67: Advisory forum",
+    "source_url": "https://ai-act-service-desk.ec.europa.eu/en/ai-act/article-67"
+  },
+  {
+    "unit_type": "article",
+    "title": "Article 68: Scientific panel of independent experts",
+    "source_url": "https://ai-act-service-desk.ec.europa.eu/en/ai-act/article-68"
+  },
+  {
+    "unit_type": "article",
+    "title": "Article 69: Access to the pool of experts by the Member States",
+    "source_url": "https://ai-act-service-desk.ec.europa.eu/en/ai-act/article-69"
+  },
+  {
+    "unit_type": "article",
+    "title": "Article 70: Designation of national competent authorities and single points of contact",
+    "source_url": "https://ai-act-service-desk.ec.europa.eu/en/ai-act/article-70"
+  },
+  {
+    "unit_type": "article",
+    "title": "Article 71: EU database for high-risk AI systems listed in Annex III",
+    "source_url": "https://ai-act-service-desk.ec.europa.eu/en/ai-act/article-71"
+  },
+  {
+    "unit_type": "article",
+    "title": "Article 72: Post-market monitoring by providers and post-market monitoring plan for high-risk AI systems",
+    "source_url": "https://ai-act-service-desk.ec.europa.eu/en/ai-act/article-72"
+  },
+  {
+    "unit_type": "article",
+    "title": "Article 73: Reporting of serious incidents",
+    "source_url": "https://ai-act-service-desk.ec.europa.eu/en/ai-act/article-73"
+  },
+  {
+    "unit_type": "article",
+    "title": "Article 74: Market surveillance and control of AI systems in the Union market",
+    "source_url": "https://ai-act-service-desk.ec.europa.eu/en/ai-act/article-74"
+  },
+  {
+    "unit_type": "article",
+    "title": "Article 75: Market surveillance and control of AI systems and mutual assistance",
+    "source_url": "https://ai-act-service-desk.ec.europa.eu/en/ai-act/article-75"
+  },
+  {
+    "unit_type": "article",
+    "title": "Article 75a: Supervisory and enforcement powers of the AI Office",
+    "source_url": "https://ai-act-service-desk.ec.europa.eu/en/ai-act/article-75a"
+  },
+  {
+    "unit_type": "article",
+    "title": "Article 75b: Commitments",
+    "source_url": "https://ai-act-service-desk.ec.europa.eu/en/ai-act/article-75b"
+  },
+  {
+    "unit_type": "article",
+    "title": "Article 75c: Non-compliance, fines and periodic penalty payments",
+    "source_url": "https://ai-act-service-desk.ec.europa.eu/en/ai-act/article-75c"
+  },
+  {
+    "unit_type": "article",
+    "title": "Article 75d: Safeguards and further specification",
+    "source_url": "https://ai-act-service-desk.ec.europa.eu/en/ai-act/article-75d"
+  },
+  {
+    "unit_type": "article",
+    "title": "Article 76: Supervision of testing in real world conditions by market surveillance authorities",
+    "source_url": "https://ai-act-service-desk.ec.europa.eu/en/ai-act/article-76"
+  },
+  {
+    "unit_type": "article",
+    "title": "Article 77: Powers of authorities protecting fundamental rights and cooperation with market surveillance authorities",
+    "source_url": "https://ai-act-service-desk.ec.europa.eu/en/ai-act/article-77"
+  },
+  {
+    "unit_type": "article",
+    "title": "Article 78: Confidentiality",
+    "source_url": "https://ai-act-service-desk.ec.europa.eu/en/ai-act/article-78"
+  },
+  {
+    "unit_type": "article",
+    "title": "Article 79: Procedure at national level for dealing with AI systems presenting a risk",
+    "source_url": "https://ai-act-service-desk.ec.europa.eu/en/ai-act/article-79"
+  },
+  {
+    "unit_type": "article",
+    "title": "Article 80: Procedure for dealing with AI systems classified by the provider as non-high-risk in application of Annex III",
+    "source_url": "https://ai-act-service-desk.ec.europa.eu/en/ai-act/article-80"
+  },
+  {
+    "unit_type": "article",
+    "title": "Article 81: Union safeguard procedure",
+    "source_url": "https://ai-act-service-desk.ec.europa.eu/en/ai-act/article-81"
+  },
+  {
+    "unit_type": "article",
+    "title": "Article 82: Compliant AI systems which present a risk",
+    "source_url": "https://ai-act-service-desk.ec.europa.eu/en/ai-act/article-82"
+  },
+  {
+    "unit_type": "article",
+    "title": "Article 83: Formal non-compliance",
+    "source_url": "https://ai-act-service-desk.ec.europa.eu/en/ai-act/article-83"
+  },
+  {
+    "unit_type": "article",
+    "title": "Article 84: Union AI testing support structures",
+    "source_url": "https://ai-act-service-desk.ec.europa.eu/en/ai-act/article-84"
+  },
+  {
+    "unit_type": "article",
+    "title": "Article 85: Right to lodge a complaint with a market surveillance authority",
+    "source_url": "https://ai-act-service-desk.ec.europa.eu/en/ai-act/article-85"
+  },
+  {
+    "unit_type": "article",
+    "title": "Article 86: Right to explanation of individual decision-making",
+    "source_url": "https://ai-act-service-desk.ec.europa.eu/en/ai-act/article-86"
+  },
+  {
+    "unit_type": "article",
+    "title": "Article 87: Reporting of infringements and protection of reporting persons",
+    "source_url": "https://ai-act-service-desk.ec.europa.eu/en/ai-act/article-87"
+  },
+  {
+    "unit_type": "article",
+    "title": "Article 88: Enforcement of the obligations of providers of general-purpose AI models",
+    "source_url": "https://ai-act-service-desk.ec.europa.eu/en/ai-act/article-88"
+  },
+  {
+    "unit_type": "article",
+    "title": "Article 89: Monitoring actions",
+    "source_url": "https://ai-act-service-desk.ec.europa.eu/en/ai-act/article-89"
+  },
+  {
+    "unit_type": "article",
+    "title": "Article 90: Alerts of systemic risks by the scientific panel",
+    "source_url": "https://ai-act-service-desk.ec.europa.eu/en/ai-act/article-90"
+  },
+  {
+    "unit_type": "article",
+    "title": "Article 91: Power to request documentation and information",
+    "source_url": "https://ai-act-service-desk.ec.europa.eu/en/ai-act/article-91"
+  },
+  {
+    "unit_type": "article",
+    "title": "Article 92: Power to conduct evaluations",
+    "source_url": "https://ai-act-service-desk.ec.europa.eu/en/ai-act/article-92"
+  },
+  {
+    "unit_type": "article",
+    "title": "Article 93: Power to request measures",
+    "source_url": "https://ai-act-service-desk.ec.europa.eu/en/ai-act/article-93"
+  },
+  {
+    "unit_type": "article",
+    "title": "Article 94: Procedural rights of economic operators of the general-purpose AI model",
+    "source_url": "https://ai-act-service-desk.ec.europa.eu/en/ai-act/article-94"
+  },
+  {
+    "unit_type": "article",
+    "title": "Article 95: Codes of conduct for voluntary application of specific requirements",
+    "source_url": "https://ai-act-service-desk.ec.europa.eu/en/ai-act/article-95"
+  },
+  {
+    "unit_type": "article",
+    "title": "Article 96: Guidelines from the Commission on the implementation of this Regulation",
+    "source_url": "https://ai-act-service-desk.ec.europa.eu/en/ai-act/article-96"
+  },
+  {
+    "unit_type": "article",
+    "title": "Article 97: Exercise of the delegation",
+    "source_url": "https://ai-act-service-desk.ec.europa.eu/en/ai-act/article-97"
+  },
+  {
+    "unit_type": "article",
+    "title": "Article 98: Committee procedure",
+    "source_url": "https://ai-act-service-desk.ec.europa.eu/en/ai-act/article-98"
+  },
+  {
+    "unit_type": "article",
+    "title": "Article 99: Penalties",
+    "source_url": "https://ai-act-service-desk.ec.europa.eu/en/ai-act/article-99"
+  },
+  {
+    "unit_type": "article",
+    "title": "Article 100: Administrative fines on Union institutions, bodies, offices and agencies",
+    "source_url": "https://ai-act-service-desk.ec.europa.eu/en/ai-act/article-100"
+  },
+  {
+    "unit_type": "article",
+    "title": "Article 101: Fines for providers of general-purpose AI models",
+    "source_url": "https://ai-act-service-desk.ec.europa.eu/en/ai-act/article-101"
+  },
+  {
+    "unit_type": "article",
+    "title": "Article 102: Amendment to Regulation (EC) No 300/2008",
+    "source_url": "https://ai-act-service-desk.ec.europa.eu/en/ai-act/article-102"
+  },
+  {
+    "unit_type": "article",
+    "title": "Article 103: Amendment to Regulation (EU) No 167/2013",
+    "source_url": "https://ai-act-service-desk.ec.europa.eu/en/ai-act/article-103"
+  },
+  {
+    "unit_type": "article",
+    "title": "Article 104: Amendment to Regulation (EU) No 168/2013",
+    "source_url": "https://ai-act-service-desk.ec.europa.eu/en/ai-act/article-104"
+  },
+  {
+    "unit_type": "article",
+    "title": "Article 105: Amendment to Directive 2014/90/EU",
+    "source_url": "https://ai-act-service-desk.ec.europa.eu/en/ai-act/article-105"
+  },
+  {
+    "unit_type": "article",
+    "title": "Article 106: Amendment to Directive (EU) 2016/797",
+    "source_url": "https://ai-act-service-desk.ec.europa.eu/en/ai-act/article-106"
+  },
+  {
+    "unit_type": "article",
+    "title": "Article 107: Amendment to Regulation (EU) 2018/858",
+    "source_url": "https://ai-act-service-desk.ec.europa.eu/en/ai-act/article-107"
+  },
+  {
+    "unit_type": "article",
+    "title": "Article 108: Amendments to Regulation (EU) 2018/1139",
+    "source_url": "https://ai-act-service-desk.ec.europa.eu/en/ai-act/article-108"
+  },
+  {
+    "unit_type": "article",
+    "title": "Article 109: Amendment to Regulation (EU) 2019/2144",
+    "source_url": "https://ai-act-service-desk.ec.europa.eu/en/ai-act/article-109"
+  },
+  {
+    "unit_type": "article",
+    "title": "Article 110: Amendment to Directive (EU) 2020/1828",
+    "source_url": "https://ai-act-service-desk.ec.europa.eu/en/ai-act/article-110"
+  },
+  {
+    "unit_type": "article",
+    "title": "Article 111: AI systems already placed on the market or put into service and general-purpose AI models already placed on the marked",
+    "source_url": "https://ai-act-service-desk.ec.europa.eu/en/ai-act/article-111"
+  },
+  {
+    "unit_type": "article",
+    "title": "Article 112: Evaluation and review",
+    "source_url": "https://ai-act-service-desk.ec.europa.eu/en/ai-act/article-112"
+  },
+  {
+    "unit_type": "article",
+    "title": "Article 113: Entry into force and application",
+    "source_url": "https://ai-act-service-desk.ec.europa.eu/en/ai-act/article-113"
+  },
+  {
+    "unit_type": "recital",
+    "title": "1",
+    "source_url": "https://ai-act-service-desk.ec.europa.eu/en/ai-act/recital-1"
+  },
+  {
+    "unit_type": "recital",
+    "title": "2",
+    "source_url": "https://ai-act-service-desk.ec.europa.eu/en/ai-act/recital-2"
+  },
+  {
+    "unit_type": "recital",
+    "title": "3",
+    "source_url": "https://ai-act-service-desk.ec.europa.eu/en/ai-act/recital-3"
+  },
+  {
+    "unit_type": "recital",
+    "title": "4",
+    "source_url": "https://ai-act-service-desk.ec.europa.eu/en/ai-act/recital-4"
+  },
+  {
+    "unit_type": "recital",
+    "title": "5",
+    "source_url": "https://ai-act-service-desk.ec.europa.eu/en/ai-act/recital-5"
+  },
+  {
+    "unit_type": "recital",
+    "title": "6",
+    "source_url": "https://ai-act-service-desk.ec.europa.eu/en/ai-act/recital-6"
+  },
+  {
+    "unit_type": "recital",
+    "title": "7",
+    "source_url": "https://ai-act-service-desk.ec.europa.eu/en/ai-act/recital-7"
+  },
+  {
+    "unit_type": "recital",
+    "title": "8",
+    "source_url": "https://ai-act-service-desk.ec.europa.eu/en/ai-act/recital-8"
+  },
+  {
+    "unit_type": "recital",
+    "title": "9",
+    "source_url": "https://ai-act-service-desk.ec.europa.eu/en/ai-act/recital-9"
+  },
+  {
+    "unit_type": "recital",
+    "title": "10",
+    "source_url": "https://ai-act-service-desk.ec.europa.eu/en/ai-act/recital-10"
+  },
+  {
+    "unit_type": "recital",
+    "title": "11",
+    "source_url": "https://ai-act-service-desk.ec.europa.eu/en/ai-act/recital-11"
+  },
+  {
+    "unit_type": "recital",
+    "title": "12",
+    "source_url": "https://ai-act-service-desk.ec.europa.eu/en/ai-act/recital-12"
+  },
+  {
+    "unit_type": "recital",
+    "title": "13",
+    "source_url": "https://ai-act-service-desk.ec.europa.eu/en/ai-act/recital-13"
+  },
+  {
+    "unit_type": "recital",
+    "title": "14",
+    "source_url": "https://ai-act-service-desk.ec.europa.eu/en/ai-act/recital-14"
+  },
+  {
+    "unit_type": "recital",
+    "title": "15",
+    "source_url": "https://ai-act-service-desk.ec.europa.eu/en/ai-act/recital-15"
+  },
+  {
+    "unit_type": "recital",
+    "title": "16",
+    "source_url": "https://ai-act-service-desk.ec.europa.eu/en/ai-act/recital-16"
+  },
+  {
+    "unit_type": "recital",
+    "title": "17",
+    "source_url": "https://ai-act-service-desk.ec.europa.eu/en/ai-act/recital-17"
+  },
+  {
+    "unit_type": "recital",
+    "title": "18",
+    "source_url": "https://ai-act-service-desk.ec.europa.eu/en/ai-act/recital-18"
+  },
+  {
+    "unit_type": "recital",
+    "title": "19",
+    "source_url": "https://ai-act-service-desk.ec.europa.eu/en/ai-act/recital-19"
+  },
+  {
+    "unit_type": "recital",
+    "title": "20",
+    "source_url": "https://ai-act-service-desk.ec.europa.eu/en/ai-act/recital-20"
+  },
+  {
+    "unit_type": "recital",
+    "title": "21",
+    "source_url": "https://ai-act-service-desk.ec.europa.eu/en/ai-act/recital-21"
+  },
+  {
+    "unit_type": "recital",
+    "title": "22",
+    "source_url": "https://ai-act-service-desk.ec.europa.eu/en/ai-act/recital-22"
+  },
+  {
+    "unit_type": "recital",
+    "title": "23",
+    "source_url": "https://ai-act-service-desk.ec.europa.eu/en/ai-act/recital-23"
+  },
+  {
+    "unit_type": "recital",
+    "title": "24",
+    "source_url": "https://ai-act-service-desk.ec.europa.eu/en/ai-act/recital-24"
+  },
+  {
+    "unit_type": "recital",
+    "title": "25",
+    "source_url": "https://ai-act-service-desk.ec.europa.eu/en/ai-act/recital-25"
+  },
+  {
+    "unit_type": "recital",
+    "title": "26",
+    "source_url": "https://ai-act-service-desk.ec.europa.eu/en/ai-act/recital-26"
+  },
+  {
+    "unit_type": "recital",
+    "title": "27",
+    "source_url": "https://ai-act-service-desk.ec.europa.eu/en/ai-act/recital-27"
+  },
+  {
+    "unit_type": "recital",
+    "title": "28",
+    "source_url": "https://ai-act-service-desk.ec.europa.eu/en/ai-act/recital-28"
+  },
+  {
+    "unit_type": "recital",
+    "title": "29",
+    "source_url": "https://ai-act-service-desk.ec.europa.eu/en/ai-act/recital-29"
+  },
+  {
+    "unit_type": "recital",
+    "title": "30",
+    "source_url": "https://ai-act-service-desk.ec.europa.eu/en/ai-act/recital-30"
+  },
+  {
+    "unit_type": "recital",
+    "title": "31",
+    "source_url": "https://ai-act-service-desk.ec.europa.eu/en/ai-act/recital-31"
+  },
+  {
+    "unit_type": "recital",
+    "title": "32",
+    "source_url": "https://ai-act-service-desk.ec.europa.eu/en/ai-act/recital-32"
+  },
+  {
+    "unit_type": "recital",
+    "title": "33",
+    "source_url": "https://ai-act-service-desk.ec.europa.eu/en/ai-act/recital-33"
+  },
+  {
+    "unit_type": "recital",
+    "title": "34",
+    "source_url": "https://ai-act-service-desk.ec.europa.eu/en/ai-act/recital-34"
+  },
+  {
+    "unit_type": "recital",
+    "title": "35",
+    "source_url": "https://ai-act-service-desk.ec.europa.eu/en/ai-act/recital-35"
+  },
+  {
+    "unit_type": "recital",
+    "title": "36",
+    "source_url": "https://ai-act-service-desk.ec.europa.eu/en/ai-act/recital-36"
+  },
+  {
+    "unit_type": "recital",
+    "title": "37",
+    "source_url": "https://ai-act-service-desk.ec.europa.eu/en/ai-act/recital-37"
+  },
+  {
+    "unit_type": "recital",
+    "title": "38",
+    "source_url": "https://ai-act-service-desk.ec.europa.eu/en/ai-act/recital-38"
+  },
+  {
+    "unit_type": "recital",
+    "title": "39",
+    "source_url": "https://ai-act-service-desk.ec.europa.eu/en/ai-act/recital-39"
+  },
+  {
+    "unit_type": "recital",
+    "title": "40",
+    "source_url": "https://ai-act-service-desk.ec.europa.eu/en/ai-act/recital-40"
+  },
+  {
+    "unit_type": "recital",
+    "title": "41",
+    "source_url": "https://ai-act-service-desk.ec.europa.eu/en/ai-act/recital-41"
+  },
+  {
+    "unit_type": "recital",
+    "title": "42",
+    "source_url": "https://ai-act-service-desk.ec.europa.eu/en/ai-act/recital-42"
+  },
+  {
+    "unit_type": "recital",
+    "title": "43",
+    "source_url": "https://ai-act-service-desk.ec.europa.eu/en/ai-act/recital-43"
+  },
+  {
+    "unit_type": "recital",
+    "title": "44",
+    "source_url": "https://ai-act-service-desk.ec.europa.eu/en/ai-act/recital-44"
+  },
+  {
+    "unit_type": "recital",
+    "title": "45",
+    "source_url": "https://ai-act-service-desk.ec.europa.eu/en/ai-act/recital-45"
+  },
+  {
+    "unit_type": "recital",
+    "title": "46",
+    "source_url": "https://ai-act-service-desk.ec.europa.eu/en/ai-act/recital-46"
+  },
+  {
+    "unit_type": "recital",
+    "title": "47",
+    "source_url": "https://ai-act-service-desk.ec.europa.eu/en/ai-act/recital-47"
+  },
+  {
+    "unit_type": "recital",
+    "title": "48",
+    "source_url": "https://ai-act-service-desk.ec.europa.eu/en/ai-act/recital-48"
+  },
+  {
+    "unit_type": "recital",
+    "title": "49",
+    "source_url": "https://ai-act-service-desk.ec.europa.eu/en/ai-act/recital-49"
+  },
+  {
+    "unit_type": "recital",
+    "title": "50",
+    "source_url": "https://ai-act-service-desk.ec.europa.eu/en/ai-act/recital-50"
+  },
+  {
+    "unit_type": "recital",
+    "title": "51",
+    "source_url": "https://ai-act-service-desk.ec.europa.eu/en/ai-act/recital-51"
+  },
+  {
+    "unit_type": "recital",
+    "title": "52",
+    "source_url": "https://ai-act-service-desk.ec.europa.eu/en/ai-act/recital-52"
+  },
+  {
+    "unit_type": "recital",
+    "title": "53",
+    "source_url": "https://ai-act-service-desk.ec.europa.eu/en/ai-act/recital-53"
+  },
+  {
+    "unit_type": "recital",
+    "title": "54",
+    "source_url": "https://ai-act-service-desk.ec.europa.eu/en/ai-act/recital-54"
+  },
+  {
+    "unit_type": "recital",
+    "title": "55",
+    "source_url": "https://ai-act-service-desk.ec.europa.eu/en/ai-act/recital-55"
+  },
+  {
+    "unit_type": "recital",
+    "title": "56",
+    "source_url": "https://ai-act-service-desk.ec.europa.eu/en/ai-act/recital-56"
+  },
+  {
+    "unit_type": "recital",
+    "title": "57",
+    "source_url": "https://ai-act-service-desk.ec.europa.eu/en/ai-act/recital-57"
+  },
+  {
+    "unit_type": "recital",
+    "title": "58",
+    "source_url": "https://ai-act-service-desk.ec.europa.eu/en/ai-act/recital-58"
+  },
+  {
+    "unit_type": "recital",
+    "title": "59",
+    "source_url": "https://ai-act-service-desk.ec.europa.eu/en/ai-act/recital-59"
+  },
+  {
+    "unit_type": "recital",
+    "title": "60",
+    "source_url": "https://ai-act-service-desk.ec.europa.eu/en/ai-act/recital-60"
+  },
+  {
+    "unit_type": "recital",
+    "title": "61",
+    "source_url": "https://ai-act-service-desk.ec.europa.eu/en/ai-act/recital-61"
+  },
+  {
+    "unit_type": "recital",
+    "title": "62",
+    "source_url": "https://ai-act-service-desk.ec.europa.eu/en/ai-act/recital-62"
+  },
+  {
+    "unit_type": "recital",
+    "title": "63",
+    "source_url": "https://ai-act-service-desk.ec.europa.eu/en/ai-act/recital-63"
+  },
+  {
+    "unit_type": "recital",
+    "title": "64",
+    "source_url": "https://ai-act-service-desk.ec.europa.eu/en/ai-act/recital-64"
+  },
+  {
+    "unit_type": "recital",
+    "title": "65",
+    "source_url": "https://ai-act-service-desk.ec.europa.eu/en/ai-act/recital-65"
+  },
+  {
+    "unit_type": "recital",
+    "title": "66",
+    "source_url": "https://ai-act-service-desk.ec.europa.eu/en/ai-act/recital-66"
+  },
+  {
+    "unit_type": "recital",
+    "title": "67",
+    "source_url": "https://ai-act-service-desk.ec.europa.eu/en/ai-act/recital-67"
+  },
+  {
+    "unit_type": "recital",
+    "title": "68",
+    "source_url": "https://ai-act-service-desk.ec.europa.eu/en/ai-act/recital-68"
+  },
+  {
+    "unit_type": "recital",
+    "title": "69",
+    "source_url": "https://ai-act-service-desk.ec.europa.eu/en/ai-act/recital-69"
+  },
+  {
+    "unit_type": "recital",
+    "title": "70",
+    "source_url": "https://ai-act-service-desk.ec.europa.eu/en/ai-act/recital-70"
+  },
+  {
+    "unit_type": "recital",
+    "title": "71",
+    "source_url": "https://ai-act-service-desk.ec.europa.eu/en/ai-act/recital-71"
+  },
+  {
+    "unit_type": "recital",
+    "title": "72",
+    "source_url": "https://ai-act-service-desk.ec.europa.eu/en/ai-act/recital-72"
+  },
+  {
+    "unit_type": "recital",
+    "title": "73",
+    "source_url": "https://ai-act-service-desk.ec.europa.eu/en/ai-act/recital-73"
+  },
+  {
+    "unit_type": "recital",
+    "title": "74",
+    "source_url": "https://ai-act-service-desk.ec.europa.eu/en/ai-act/recital-74"
+  },
+  {
+    "unit_type": "recital",
+    "title": "75",
+    "source_url": "https://ai-act-service-desk.ec.europa.eu/en/ai-act/recital-75"
+  },
+  {
+    "unit_type": "recital",
+    "title": "76",
+    "source_url": "https://ai-act-service-desk.ec.europa.eu/en/ai-act/recital-76"
+  },
+  {
+    "unit_type": "recital",
+    "title": "77",
+    "source_url": "https://ai-act-service-desk.ec.europa.eu/en/ai-act/recital-77"
+  },
+  {
+    "unit_type": "recital",
+    "title": "78",
+    "source_url": "https://ai-act-service-desk.ec.europa.eu/en/ai-act/recital-78"
+  },
+  {
+    "unit_type": "recital",
+    "title": "79",
+    "source_url": "https://ai-act-service-desk.ec.europa.eu/en/ai-act/recital-79"
+  },
+  {
+    "unit_type": "recital",
+    "title": "80",
+    "source_url": "https://ai-act-service-desk.ec.europa.eu/en/ai-act/recital-80"
+  },
+  {
+    "unit_type": "recital",
+    "title": "81",
+    "source_url": "https://ai-act-service-desk.ec.europa.eu/en/ai-act/recital-81"
+  },
+  {
+    "unit_type": "recital",
+    "title": "82",
+    "source_url": "https://ai-act-service-desk.ec.europa.eu/en/ai-act/recital-82"
+  },
+  {
+    "unit_type": "recital",
+    "title": "83",
+    "source_url": "https://ai-act-service-desk.ec.europa.eu/en/ai-act/recital-83"
+  },
+  {
+    "unit_type": "recital",
+    "title": "84",
+    "source_url": "https://ai-act-service-desk.ec.europa.eu/en/ai-act/recital-84"
+  },
+  {
+    "unit_type": "recital",
+    "title": "85",
+    "source_url": "https://ai-act-service-desk.ec.europa.eu/en/ai-act/recital-85"
+  },
+  {
+    "unit_type": "recital",
+    "title": "86",
+    "source_url": "https://ai-act-service-desk.ec.europa.eu/en/ai-act/recital-86"
+  },
+  {
+    "unit_type": "recital",
+    "title": "87",
+    "source_url": "https://ai-act-service-desk.ec.europa.eu/en/ai-act/recital-87"
+  },
+  {
+    "unit_type": "recital",
+    "title": "88",
+    "source_url": "https://ai-act-service-desk.ec.europa.eu/en/ai-act/recital-88"
+  },
+  {
+    "unit_type": "recital",
+    "title": "89",
+    "source_url": "https://ai-act-service-desk.ec.europa.eu/en/ai-act/recital-89"
+  },
+  {
+    "unit_type": "recital",
+    "title": "90",
+    "source_url": "https://ai-act-service-desk.ec.europa.eu/en/ai-act/recital-90"
+  },
+  {
+    "unit_type": "recital",
+    "title": "91",
+    "source_url": "https://ai-act-service-desk.ec.europa.eu/en/ai-act/recital-91"
+  },
+  {
+    "unit_type": "recital",
+    "title": "92",
+    "source_url": "https://ai-act-service-desk.ec.europa.eu/en/ai-act/recital-92"
+  },
+  {
+    "unit_type": "recital",
+    "title": "93",
+    "source_url": "https://ai-act-service-desk.ec.europa.eu/en/ai-act/recital-93"
+  },
+  {
+    "unit_type": "recital",
+    "title": "94",
+    "source_url": "https://ai-act-service-desk.ec.europa.eu/en/ai-act/recital-94"
+  },
+  {
+    "unit_type": "recital",
+    "title": "95",
+    "source_url": "https://ai-act-service-desk.ec.europa.eu/en/ai-act/recital-95"
+  },
+  {
+    "unit_type": "recital",
+    "title": "96",
+    "source_url": "https://ai-act-service-desk.ec.europa.eu/en/ai-act/recital-96"
+  },
+  {
+    "unit_type": "recital",
+    "title": "97",
+    "source_url": "https://ai-act-service-desk.ec.europa.eu/en/ai-act/recital-97"
+  },
+  {
+    "unit_type": "recital",
+    "title": "98",
+    "source_url": "https://ai-act-service-desk.ec.europa.eu/en/ai-act/recital-98"
+  },
+  {
+    "unit_type": "recital",
+    "title": "99",
+    "source_url": "https://ai-act-service-desk.ec.europa.eu/en/ai-act/recital-99"
+  },
+  {
+    "unit_type": "recital",
+    "title": "100",
+    "source_url": "https://ai-act-service-desk.ec.europa.eu/en/ai-act/recital-100"
+  },
+  {
+    "unit_type": "recital",
+    "title": "101",
+    "source_url": "https://ai-act-service-desk.ec.europa.eu/en/ai-act/recital-101"
+  },
+  {
+    "unit_type": "recital",
+    "title": "102",
+    "source_url": "https://ai-act-service-desk.ec.europa.eu/en/ai-act/recital-102"
+  },
+  {
+    "unit_type": "recital",
+    "title": "103",
+    "source_url": "https://ai-act-service-desk.ec.europa.eu/en/ai-act/recital-103"
+  },
+  {
+    "unit_type": "recital",
+    "title": "104",
+    "source_url": "https://ai-act-service-desk.ec.europa.eu/en/ai-act/recital-104"
+  },
+  {
+    "unit_type": "recital",
+    "title": "105",
+    "source_url": "https://ai-act-service-desk.ec.europa.eu/en/ai-act/recital-105"
+  },
+  {
+    "unit_type": "recital",
+    "title": "106",
+    "source_url": "https://ai-act-service-desk.ec.europa.eu/en/ai-act/recital-106"
+  },
+  {
+    "unit_type": "recital",
+    "title": "107",
+    "source_url": "https://ai-act-service-desk.ec.europa.eu/en/ai-act/recital-107"
+  },
+  {
+    "unit_type": "recital",
+    "title": "108",
+    "source_url": "https://ai-act-service-desk.ec.europa.eu/en/ai-act/recital-108"
+  },
+  {
+    "unit_type": "recital",
+    "title": "109",
+    "source_url": "https://ai-act-service-desk.ec.europa.eu/en/ai-act/recital-109"
+  },
+  {
+    "unit_type": "recital",
+    "title": "110",
+    "source_url": "https://ai-act-service-desk.ec.europa.eu/en/ai-act/recital-110"
+  },
+  {
+    "unit_type": "recital",
+    "title": "111",
+    "source_url": "https://ai-act-service-desk.ec.europa.eu/en/ai-act/recital-111"
+  },
+  {
+    "unit_type": "recital",
+    "title": "112",
+    "source_url": "https://ai-act-service-desk.ec.europa.eu/en/ai-act/recital-112"
+  },
+  {
+    "unit_type": "recital",
+    "title": "113",
+    "source_url": "https://ai-act-service-desk.ec.europa.eu/en/ai-act/recital-113"
+  },
+  {
+    "unit_type": "recital",
+    "title": "114",
+    "source_url": "https://ai-act-service-desk.ec.europa.eu/en/ai-act/recital-114"
+  },
+  {
+    "unit_type": "recital",
+    "title": "115",
+    "source_url": "https://ai-act-service-desk.ec.europa.eu/en/ai-act/recital-115"
+  },
+  {
+    "unit_type": "recital",
+    "title": "116",
+    "source_url": "https://ai-act-service-desk.ec.europa.eu/en/ai-act/recital-116"
+  },
+  {
+    "unit_type": "recital",
+    "title": "117",
+    "source_url": "https://ai-act-service-desk.ec.europa.eu/en/ai-act/recital-117"
+  },
+  {
+    "unit_type": "recital",
+    "title": "118",
+    "source_url": "https://ai-act-service-desk.ec.europa.eu/en/ai-act/recital-118"
+  },
+  {
+    "unit_type": "recital",
+    "title": "119",
+    "source_url": "https://ai-act-service-desk.ec.europa.eu/en/ai-act/recital-119"
+  },
+  {
+    "unit_type": "recital",
+    "title": "120",
+    "source_url": "https://ai-act-service-desk.ec.europa.eu/en/ai-act/recital-120"
+  },
+  {
+    "unit_type": "recital",
+    "title": "121",
+    "source_url": "https://ai-act-service-desk.ec.europa.eu/en/ai-act/recital-121"
+  },
+  {
+    "unit_type": "recital",
+    "title": "122",
+    "source_url": "https://ai-act-service-desk.ec.europa.eu/en/ai-act/recital-122"
+  },
+  {
+    "unit_type": "recital",
+    "title": "123",
+    "source_url": "https://ai-act-service-desk.ec.europa.eu/en/ai-act/recital-123"
+  },
+  {
+    "unit_type": "recital",
+    "title": "124",
+    "source_url": "https://ai-act-service-desk.ec.europa.eu/en/ai-act/recital-124"
+  },
+  {
+    "unit_type": "recital",
+    "title": "125",
+    "source_url": "https://ai-act-service-desk.ec.europa.eu/en/ai-act/recital-125"
+  },
+  {
+    "unit_type": "recital",
+    "title": "126",
+    "source_url": "https://ai-act-service-desk.ec.europa.eu/en/ai-act/recital-126"
+  },
+  {
+    "unit_type": "recital",
+    "title": "127",
+    "source_url": "https://ai-act-service-desk.ec.europa.eu/en/ai-act/recital-127"
+  },
+  {
+    "unit_type": "recital",
+    "title": "128",
+    "source_url": "https://ai-act-service-desk.ec.europa.eu/en/ai-act/recital-128"
+  },
+  {
+    "unit_type": "recital",
+    "title": "129",
+    "source_url": "https://ai-act-service-desk.ec.europa.eu/en/ai-act/recital-129"
+  },
+  {
+    "unit_type": "recital",
+    "title": "130",
+    "source_url": "https://ai-act-service-desk.ec.europa.eu/en/ai-act/recital-130"
+  },
+  {
+    "unit_type": "recital",
+    "title": "131",
+    "source_url": "https://ai-act-service-desk.ec.europa.eu/en/ai-act/recital-131"
+  },
+  {
+    "unit_type": "recital",
+    "title": "132",
+    "source_url": "https://ai-act-service-desk.ec.europa.eu/en/ai-act/recital-132"
+  },
+  {
+    "unit_type": "recital",
+    "title": "133",
+    "source_url": "https://ai-act-service-desk.ec.europa.eu/en/ai-act/recital-133"
+  },
+  {
+    "unit_type": "recital",
+    "title": "134",
+    "source_url": "https://ai-act-service-desk.ec.europa.eu/en/ai-act/recital-134"
+  },
+  {
+    "unit_type": "recital",
+    "title": "135",
+    "source_url": "https://ai-act-service-desk.ec.europa.eu/en/ai-act/recital-135"
+  },
+  {
+    "unit_type": "recital",
+    "title": "136",
+    "source_url": "https://ai-act-service-desk.ec.europa.eu/en/ai-act/recital-136"
+  },
+  {
+    "unit_type": "recital",
+    "title": "137",
+    "source_url": "https://ai-act-service-desk.ec.europa.eu/en/ai-act/recital-137"
+  },
+  {
+    "unit_type": "recital",
+    "title": "138",
+    "source_url": "https://ai-act-service-desk.ec.europa.eu/en/ai-act/recital-138"
+  },
+  {
+    "unit_type": "recital",
+    "title": "139",
+    "source_url": "https://ai-act-service-desk.ec.europa.eu/en/ai-act/recital-139"
+  },
+  {
+    "unit_type": "recital",
+    "title": "140",
+    "source_url": "https://ai-act-service-desk.ec.europa.eu/en/ai-act/recital-140"
+  },
+  {
+    "unit_type": "recital",
+    "title": "141",
+    "source_url": "https://ai-act-service-desk.ec.europa.eu/en/ai-act/recital-141"
+  },
+  {
+    "unit_type": "recital",
+    "title": "142",
+    "source_url": "https://ai-act-service-desk.ec.europa.eu/en/ai-act/recital-142"
+  },
+  {
+    "unit_type": "recital",
+    "title": "143",
+    "source_url": "https://ai-act-service-desk.ec.europa.eu/en/ai-act/recital-143"
+  },
+  {
+    "unit_type": "recital",
+    "title": "144",
+    "source_url": "https://ai-act-service-desk.ec.europa.eu/en/ai-act/recital-144"
+  },
+  {
+    "unit_type": "recital",
+    "title": "145",
+    "source_url": "https://ai-act-service-desk.ec.europa.eu/en/ai-act/recital-145"
+  },
+  {
+    "unit_type": "recital",
+    "title": "146",
+    "source_url": "https://ai-act-service-desk.ec.europa.eu/en/ai-act/recital-146"
+  },
+  {
+    "unit_type": "recital",
+    "title": "147",
+    "source_url": "https://ai-act-service-desk.ec.europa.eu/en/ai-act/recital-147"
+  },
+  {
+    "unit_type": "recital",
+    "title": "148",
+    "source_url": "https://ai-act-service-desk.ec.europa.eu/en/ai-act/recital-148"
+  },
+  {
+    "unit_type": "recital",
+    "title": "149",
+    "source_url": "https://ai-act-service-desk.ec.europa.eu/en/ai-act/recital-149"
+  },
+  {
+    "unit_type": "recital",
+    "title": "150",
+    "source_url": "https://ai-act-service-desk.ec.europa.eu/en/ai-act/recital-150"
+  },
+  {
+    "unit_type": "recital",
+    "title": "151",
+    "source_url": "https://ai-act-service-desk.ec.europa.eu/en/ai-act/recital-151"
+  },
+  {
+    "unit_type": "recital",
+    "title": "152",
+    "source_url": "https://ai-act-service-desk.ec.europa.eu/en/ai-act/recital-152"
+  },
+  {
+    "unit_type": "recital",
+    "title": "153",
+    "source_url": "https://ai-act-service-desk.ec.europa.eu/en/ai-act/recital-153"
+  },
+  {
+    "unit_type": "recital",
+    "title": "154",
+    "source_url": "https://ai-act-service-desk.ec.europa.eu/en/ai-act/recital-154"
+  },
+  {
+    "unit_type": "recital",
+    "title": "155",
+    "source_url": "https://ai-act-service-desk.ec.europa.eu/en/ai-act/recital-155"
+  },
+  {
+    "unit_type": "recital",
+    "title": "156",
+    "source_url": "https://ai-act-service-desk.ec.europa.eu/en/ai-act/recital-156"
+  },
+  {
+    "unit_type": "recital",
+    "title": "157",
+    "source_url": "https://ai-act-service-desk.ec.europa.eu/en/ai-act/recital-157"
+  },
+  {
+    "unit_type": "recital",
+    "title": "158",
+    "source_url": "https://ai-act-service-desk.ec.europa.eu/en/ai-act/recital-158"
+  },
+  {
+    "unit_type": "recital",
+    "title": "159",
+    "source_url": "https://ai-act-service-desk.ec.europa.eu/en/ai-act/recital-159"
+  },
+  {
+    "unit_type": "recital",
+    "title": "160",
+    "source_url": "https://ai-act-service-desk.ec.europa.eu/en/ai-act/recital-160"
+  },
+  {
+    "unit_type": "recital",
+    "title": "161",
+    "source_url": "https://ai-act-service-desk.ec.europa.eu/en/ai-act/recital-161"
+  },
+  {
+    "unit_type": "recital",
+    "title": "162",
+    "source_url": "https://ai-act-service-desk.ec.europa.eu/en/ai-act/recital-162"
+  },
+  {
+    "unit_type": "recital",
+    "title": "163",
+    "source_url": "https://ai-act-service-desk.ec.europa.eu/en/ai-act/recital-163"
+  },
+  {
+    "unit_type": "recital",
+    "title": "164",
+    "source_url": "https://ai-act-service-desk.ec.europa.eu/en/ai-act/recital-164"
+  },
+  {
+    "unit_type": "recital",
+    "title": "165",
+    "source_url": "https://ai-act-service-desk.ec.europa.eu/en/ai-act/recital-165"
+  },
+  {
+    "unit_type": "recital",
+    "title": "166",
+    "source_url": "https://ai-act-service-desk.ec.europa.eu/en/ai-act/recital-166"
+  },
+  {
+    "unit_type": "recital",
+    "title": "167",
+    "source_url": "https://ai-act-service-desk.ec.europa.eu/en/ai-act/recital-167"
+  },
+  {
+    "unit_type": "recital",
+    "title": "168",
+    "source_url": "https://ai-act-service-desk.ec.europa.eu/en/ai-act/recital-168"
+  },
+  {
+    "unit_type": "recital",
+    "title": "169",
+    "source_url": "https://ai-act-service-desk.ec.europa.eu/en/ai-act/recital-169"
+  },
+  {
+    "unit_type": "recital",
+    "title": "170",
+    "source_url": "https://ai-act-service-desk.ec.europa.eu/en/ai-act/recital-170"
+  },
+  {
+    "unit_type": "recital",
+    "title": "171",
+    "source_url": "https://ai-act-service-desk.ec.europa.eu/en/ai-act/recital-171"
+  },
+  {
+    "unit_type": "recital",
+    "title": "172",
+    "source_url": "https://ai-act-service-desk.ec.europa.eu/en/ai-act/recital-172"
+  },
+  {
+    "unit_type": "recital",
+    "title": "173",
+    "source_url": "https://ai-act-service-desk.ec.europa.eu/en/ai-act/recital-173"
+  },
+  {
+    "unit_type": "recital",
+    "title": "174",
+    "source_url": "https://ai-act-service-desk.ec.europa.eu/en/ai-act/recital-174"
+  },
+  {
+    "unit_type": "recital",
+    "title": "175",
+    "source_url": "https://ai-act-service-desk.ec.europa.eu/en/ai-act/recital-175"
+  },
+  {
+    "unit_type": "recital",
+    "title": "176",
+    "source_url": "https://ai-act-service-desk.ec.europa.eu/en/ai-act/recital-176"
+  },
+  {
+    "unit_type": "recital",
+    "title": "177",
+    "source_url": "https://ai-act-service-desk.ec.europa.eu/en/ai-act/recital-177"
+  },
+  {
+    "unit_type": "recital",
+    "title": "178",
+    "source_url": "https://ai-act-service-desk.ec.europa.eu/en/ai-act/recital-178"
+  },
+  {
+    "unit_type": "recital",
+    "title": "179",
+    "source_url": "https://ai-act-service-desk.ec.europa.eu/en/ai-act/recital-179"
+  },
+  {
+    "unit_type": "recital",
+    "title": "180",
+    "source_url": "https://ai-act-service-desk.ec.europa.eu/en/ai-act/recital-180"
+  },
+  {
+    "unit_type": "annex",
+    "title": "ANNEX I",
+    "source_url": "https://ai-act-service-desk.ec.europa.eu/en/ai-act/annex-1"
+  },
+  {
+    "unit_type": "annex",
+    "title": "ANNEX II",
+    "source_url": "https://ai-act-service-desk.ec.europa.eu/en/ai-act/annex-2"
+  },
+  {
+    "unit_type": "annex",
+    "title": "ANNEX III",
+    "source_url": "https://ai-act-service-desk.ec.europa.eu/en/ai-act/annex-3"
+  },
+  {
+    "unit_type": "annex",
+    "title": "ANNEX IV",
+    "source_url": "https://ai-act-service-desk.ec.europa.eu/en/ai-act/annex-4"
+  },
+  {
+    "unit_type": "annex",
+    "title": "ANNEX V",
+    "source_url": "https://ai-act-service-desk.ec.europa.eu/en/ai-act/annex-5"
+  },
+  {
+    "unit_type": "annex",
+    "title": "ANNEX VI",
+    "source_url": "https://ai-act-service-desk.ec.europa.eu/en/ai-act/annex-6"
+  },
+  {
+    "unit_type": "annex",
+    "title": "ANNEX VII",
+    "source_url": "https://ai-act-service-desk.ec.europa.eu/en/ai-act/annex-7"
+  },
+  {
+    "unit_type": "annex",
+    "title": "ANNEX VIII",
+    "source_url": "https://ai-act-service-desk.ec.europa.eu/en/ai-act/annex-8"
+  },
+  {
+    "unit_type": "annex",
+    "title": "ANNEX IX",
+    "source_url": "https://ai-act-service-desk.ec.europa.eu/en/ai-act/annex-9"
+  },
+  {
+    "unit_type": "annex",
+    "title": "ANNEX X",
+    "source_url": "https://ai-act-service-desk.ec.europa.eu/en/ai-act/annex-10"
+  },
+  {
+    "unit_type": "annex",
+    "title": "ANNEX XI",
+    "source_url": "https://ai-act-service-desk.ec.europa.eu/en/ai-act/annex-11"
+  },
+  {
+    "unit_type": "annex",
+    "title": "ANNEX XII",
+    "source_url": "https://ai-act-service-desk.ec.europa.eu/en/ai-act/annex-12"
+  },
+  {
+    "unit_type": "annex",
+    "title": "ANNEX XIII",
+    "source_url": "https://ai-act-service-desk.ec.europa.eu/en/ai-act/annex-13"
+  },
+  {
+    "unit_type": "annex",
+    "title": "ANNEX XIV",
+    "source_url": "https://ai-act-service-desk.ec.europa.eu/en/ai-act/annex-14"
+  }
+]

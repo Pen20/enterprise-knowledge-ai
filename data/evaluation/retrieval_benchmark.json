@@ -1,0 +1,72 @@
+[
+  {
+    "id": "Q001",
+    "question": "What are the requirements of Article 9?",
+    "source": "eu_ai_act",
+    "expected_datasets": ["eu_ai_act"],
+    "expected_units": ["article-9"],
+    "exact_reference": true
+  },
+  {
+    "id": "Q002",
+    "question": "Explain Article 17.",
+    "source": "eu_ai_act",
+    "expected_datasets": ["eu_ai_act"],
+    "expected_units": ["article-17"],
+    "exact_reference": true
+  },
+  {
+    "id": "Q003",
+    "question": "What does Article 8 cover?",
+    "source": "eu_ai_act",
+    "expected_datasets": ["eu_ai_act"],
+    "expected_units": ["article-8"],
+    "exact_reference": true
+  },
+  {
+    "id": "Q004",
+    "question": "What does Recital 180 state?",
+    "source": "eu_ai_act",
+    "expected_datasets": ["eu_ai_act"],
+    "expected_units": ["recital-180"],
+    "exact_reference": true
+  },
+  {
+    "id": "Q005",
+    "question": "Explain Annex 1.",
+    "source": "eu_ai_act",
+    "expected_datasets": ["eu_ai_act"],
+    "expected_units": ["annex-1"],
+    "exact_reference": true
+  },
+  {
+    "id": "Q006",
+    "question": "What are the main risks of generative AI?",
+    "source": "nist_ai_600_1",
+    "expected_datasets": ["nist_ai_600_1"],
+    "expected_units": []
+  },
+  {
+    "id": "Q007",
+    "question": "How does NIST address AI risk management?",
+    "source": "auto",
+    "expected_datasets": ["nist_ai_600_1"],
+    "expected_units": []
+  },
+  {
+    "id": "Q008",
+    "question": "How do the EU AI Act and NIST AI 600-1 address AI risk management?",
+    "source": "both",
+    "expected_datasets": [
+      "eu_ai_act",
+      "nist_ai_600_1"
+    ],
+    "expected_units": ["article-9"]
+  },
+  {
+    "id": "Q009",
+    "question": "Explain Article 999.",
+    "source": "eu_ai_act",
+    "expected_status": 422
+  }
+]

@@ -1,0 +1,412 @@
+# Enterprise Knowledge AI
+
+### Hybrid & Multi-Agent RAG for AI Governance
+
+An end-to-end AI engineering project that explores
+AI governance and risk management through hybrid
+retrieval, supervised multi-agent orchestration,
+source attribution, and local language models.
+
+## Overview
+
+Enterprise Knowledge AI transforms regulatory and
+technical documentation into an interactive,
+source-aware knowledge assistant.
+
+The system supports document retrieval, grounded
+question answering, and comparative analysis across
+two AI governance knowledge sources:
+
+- EU AI Act
+- NIST AI 600-1 Generative AI Profile
+
+This project demonstrates the complete AI engineering
+lifecycle, from document acquisition and validation
+to retrieval, agent orchestration, API development,
+user interfaces, evaluation, and containerization.
+
+## Key Features
+
+- Deterministic document ingestion and extraction
+- SHA-256 integrity checks and source provenance
+- Source-aware document chunking
+- Local embedding generation
+- Qdrant vector database
+- Hybrid retrieval using BM25 and dense embeddings
+- Reciprocal Rank Fusion (RRF)
+- Exact legal reference retrieval
+- LangGraph workflow orchestration
+- Supervised multi-agent question answering
+- Source-aware citation validation and abstention
+- Model Context Protocol (MCP) integration
+- FastAPI REST API
+- Streamlit interactive frontend
+- JSON result export
+- Execution monitoring and latency reporting
+- Docker and Docker Compose deployment
+- Automated CI workflow
+
+## System Architecture
+
+```mermaid
+flowchart TD
+    A["Streamlit Web Application"] --> C["FastAPI Backend"]
+    B["MCP Client"] --> M["MCP Server"]
+    M --> C
+
+    C --> R["Source Router"]
+    R --> H["Hybrid Retrieval"]
+
+    H --> V["Qdrant Vector Search"]
+    H --> K["BM25 Keyword Search"]
+
+    V --> F["Reciprocal Rank Fusion"]
+    K --> F
+
+    F --> E["Retrieved Evidence"]
+
+    E --> G["Hybrid RAG"]
+    E --> S["Agent Supervisor"]
+
+    S --> EU["EU AI Act Agent"]
+    S --> N["NIST Agent"]
+
+    G --> L["Ollama / Qwen 2.5 3B"]
+    EU --> L
+    N --> L
+
+    G --> CV["Citation Validator"]
+    EU --> CV
+    N --> CV
+
+    CV --> O["Response or Abstention"]
+    O --> C
+```
+
+## Technology Stack
+
+| Layer | Technology |
+|---|---|
+| Language | Python 3.14 |
+| Document processing | PyMuPDF, lxml, Python |
+| Embeddings | Nomic Embed Text |
+| Vector database | Qdrant |
+| Sparse retrieval | BM25 |
+| Ranking fusion | Reciprocal Rank Fusion |
+| Agent orchestration | LangGraph |
+| Language model | Qwen 2.5 3B |
+| Local inference | Ollama |
+| Backend | FastAPI |
+| Frontend | Streamlit |
+| Agent interoperability | MCP |
+| Testing | pytest |
+| Containerization | Docker, Docker Compose |
+| Continuous integration | GitHub Actions |
+
+## Knowledge Base
+
+| Dataset | Document units | Chunks |
+|---|---:|---:|
+| EU AI Act Explorer | 313 | 529 |
+| NIST AI 600-1 | 64 | 155 |
+| Total | 377 | 684 |
+
+Embeddings contain 768 dimensions and are generated
+locally using Nomic Embed Text.
+
+The original source identifiers, URLs, verification
+status, and text hashes are preserved in the corpus
+metadata.
+
+## Execution Modes
+
+### Document Retrieval
+
+Returns relevant passages and source metadata without
+calling the generative language model.
+
+### Hybrid RAG
+
+Combines dense and sparse retrieval with LangGraph
+orchestration and source-aware citation validation.
+
+### Supervised Multi-Agent
+
+A supervisor coordinates separate EU AI Act and NIST
+agents. Each specialist receives evidence associated
+with its respective dataset.
+
+Citation checks validate reference identifiers,
+dataset consistency, and requested source coverage.
+
+## MCP Integration
+
+The local MCP server exposes four tools:
+
+| Tool | Purpose |
+|---|---|
+| search_eu_ai_act | Retrieve EU AI Act passages |
+| search_nist | Retrieve NIST passages |
+| get_legal_reference | Retrieve exact legal references |
+| compare_frameworks | Generate a comparative RAG response |
+
+The server communicates with the existing FastAPI
+backend using local HTTP requests.
+
+MCP transport: stdio.
+
+## Repository Structure
+
+```text
+enterprise-knowledge-ai/
+├── apps/
+│   ├── api/
+│   ├── mcp/
+│   └── web/
+├── src/
+│   └── enterprise_knowledge/
+│       ├── agents/
+│       └── ingestion/
+├── scripts/
+├── data/
+│   ├── manifests/
+│   └── evaluation/
+├── tests/
+│   ├── fixtures/
+│   └── unit/
+├── docs/
+├── reports/
+├── .github/workflows/
+├── Dockerfile
+├── compose.yaml
+├── requirements.runtime.txt
+└── requirements.ci.txt
+```
+
+## Getting Started
+
+### Prerequisites
+
+- Python 3.14
+- Docker and Docker Compose
+- Ollama
+- Qdrant
+- Prepared corpus and populated Qdrant collection
+
+The current Docker deployment uses existing local
+Ollama and Qdrant services.
+
+Required Ollama models:
+
+```bash
+ollama pull nomic-embed-text
+ollama pull qwen2.5:3b
+```
+
+Service addresses:
+
+| Service | Address |
+|---|---|
+| Ollama | http://localhost:11434 |
+| Qdrant | http://localhost:6333 |
+| FastAPI | http://localhost:8091 |
+| Streamlit | http://localhost:8501 |
+
+Qdrant collection:
+
+```text
+enterprise_knowledge_nomic_v1
+```
+
+### Data Preparation
+
+The data pipeline is organized around these scripts:
+
+| Script | Function |
+|---|---|
+| extract_eu_act.py | EU AI Act extraction |
+| inspect_nist.py | NIST PDF inspection |
+| acquire_eu_ai_act_reference.py | Reference document acquisition |
+| prepare_corpus.py | Corpus preparation and chunking |
+| generate_embeddings.py | Local embedding generation |
+| index_corpus.py | Qdrant indexing |
+| evaluate_retrieval.py | Retrieval benchmark |
+
+Raw and processed documents are maintained separately
+from the application source code.
+
+A prepared local corpus is required at:
+
+```text
+data/derived/mvp_v1/
+```
+
+After acquiring and extracting the source documents,
+prepare the corpus, generate embeddings, and populate
+the Qdrant collection:
+
+```bash
+python scripts/prepare_corpus.py --execute
+
+python scripts/generate_embeddings.py \
+  --batch-size 4 \
+  --execute
+
+python scripts/index_corpus.py --execute
+```
+
+The preparation and indexing commands are intended
+for initialization with new outputs and a new vector
+collection. Existing artifacts should be preserved.
+
+Raw, processed, and derived datasets are excluded
+from version control. Source acquisition and extraction
+are required before initializing a fresh environment.
+
+See [EU AI Act extraction documentation](docs/eu_ai_act_extraction.md)
+for additional information on the ingestion process.
+
+### Docker Deployment
+
+Once the corpus and external services are available:
+
+```bash
+docker compose build api
+docker compose up -d --no-build
+docker compose ps
+```
+
+Open the application:
+
+- Streamlit: http://localhost:8501
+- API documentation: http://localhost:8091/docs
+
+The current deployment uses host networking and
+mounts the prepared corpus in read-only mode.
+
+### API Example
+
+```bash
+curl -X POST http://localhost:8091/retrieve \
+  -H "Content-Type: application/json" \
+  -d '{
+    "question": "What are the requirements of Article 9?",
+    "source": "eu_ai_act"
+  }'
+```
+
+### MCP Server
+
+With the backend running:
+
+```bash
+PYTHONPATH=src:. python -m apps.mcp.server
+```
+
+An MCP-compatible client can launch this server
+through its stdio transport.
+
+## Testing
+
+Create a Python virtual environment and install
+the CI dependencies:
+
+```bash
+python -m venv .venv
+source .venv/bin/activate
+
+python -m pip install -r requirements.ci.txt
+
+PYTHONPATH=src:. python -m pytest tests/unit -q
+```
+
+Latest local validation:
+
+- 265 unit tests passed
+- No broken Python dependencies
+- Docker image built successfully
+- Container connectivity verified
+- MCP tool discovery and exact reference retrieval passed
+
+## Retrieval Evaluation
+
+Execute the benchmark against a running backend:
+
+```bash
+python scripts/evaluate_retrieval.py
+```
+
+Results recorded on 26 December 2026:
+
+| Metric | Result | Evaluated cases |
+|---|---:|---:|
+| Benchmark pass rate | 100% | 9 |
+| Hit Rate | 100% | 6 |
+| Mean Reciprocal Rank | 1.00 | 6 |
+| Source coverage | 100% | 8 |
+| Source filtering | 100% | 8 |
+| Exact reference accuracy | 100% | 5 |
+| Mean successful request latency | 1.866 s | 8 |
+
+These results were reproduced after containerization.
+
+The benchmark is a small, manually designed smoke
+evaluation and is not a general estimate of retrieval
+or generation quality.
+
+## Continuous Integration
+
+A GitHub Actions workflow is configured to perform:
+
+- Dependency installation and consistency checks
+- Python syntax validation
+- Unit testing
+- Docker Compose configuration validation
+- Docker image construction
+- Container dependency and import checks
+
+Remote CI execution must still be verified after
+repository publication.
+
+## Hardware and Inference
+
+The MVP was developed and tested using a CPU-only
+WSL environment with approximately 3.5 GiB RAM and
+eight logical CPUs.
+
+Generative responses can take several minutes on
+this hardware. Document retrieval is significantly
+faster.
+
+The application does not require paid LLM APIs.
+
+## Responsible Use
+
+Enterprise Knowledge AI is an experimental AI engineering
+project designed to support document exploration, AI
+governance research, and risk management analysis.
+
+The system promotes responsible AI through source
+traceability, citation validation, evidence-based
+responses, and abstention mechanisms.
+
+AI-generated responses should be independently reviewed.
+The legal fidelity of the EU AI Act corpus has not yet
+been independently verified.
+
+This application is intended for research, educational,
+and demonstration purposes and does not constitute
+professional legal advice.
+
+## Author
+
+**Motognon Wastalas d'Assise Dogbalou**
+
+PhD researcher in Applied Data Science and Artificial
+Intelligence, University of Trieste.
+
+Interests: AI Engineering, Generative AI, Machine
+Learning, Data Engineering, and MLOps.
+
+Portfolio: https://portfolio-motognon.mathcyx.com
+
