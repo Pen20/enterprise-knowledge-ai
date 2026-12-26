@@ -1,5 +1,7 @@
 # Enterprise Knowledge AI
 
+[![CI](https://github.com/Pen20/enterprise-knowledge-ai/actions/workflows/ci.yml/badge.svg)](https://github.com/Pen20/enterprise-knowledge-ai/actions/workflows/ci.yml)
+
 ### Hybrid & Multi-Agent RAG for AI Governance
 
 An end-to-end AI engineering project that explores
@@ -365,8 +367,7 @@ A GitHub Actions workflow is configured to perform:
 - Docker image construction
 - Container dependency and import checks
 
-Remote CI execution must still be verified after
-repository publication.
+The initial GitHub Actions workflow completed successfully in 2 minutes and 29 seconds.
 
 ## Hardware and Inference
 
