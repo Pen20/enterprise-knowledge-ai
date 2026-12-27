@@ -63,6 +63,20 @@ Hybrid RAG, and supervised multi-agent orchestration.
 
 ![Interactive dashboard](docs/screenshots/dashboard.png)
 
+### Vector Database and Semantic Search
+
+The knowledge base is indexed in Qdrant using locally
+generated Nomic Embed Text embeddings.
+
+The collection contains 684 indexed document chunks
+from the EU AI Act and NIST AI 600-1, represented
+as 768-dimensional vectors with cosine similarity.
+
+This vector store supports dense semantic retrieval
+within the hybrid RAG architecture.
+
+![Qdrant Vector Database](docs/screenshots/qdrant-vector-store.png)
+
 ### Hybrid RAG with Source Attribution
 
 Combines dense vector search, BM25 keyword retrieval,
