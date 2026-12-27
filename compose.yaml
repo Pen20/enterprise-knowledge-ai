@@ -42,6 +42,9 @@ services:
 
     network_mode: host
 
+    volumes:
+      - ./.streamlit/config.toml:/app/.streamlit/config.toml:ro
+
     depends_on:
       api:
         condition: service_healthy
