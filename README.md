@@ -48,6 +48,68 @@ user interfaces, evaluation, and containerization.
 - Docker and Docker Compose deployment
 - Automated CI workflow
 
+## Application Demo
+
+Enterprise Knowledge AI demonstrates an end-to-end
+approach to building source-aware and responsible
+generative AI applications for AI governance and
+risk management.
+
+### Interactive AI Governance Assistant
+
+A Streamlit interface supporting configurable knowledge
+sources and three execution modes: document retrieval,
+Hybrid RAG, and supervised multi-agent orchestration.
+
+![Interactive dashboard](docs/screenshots/dashboard.png)
+
+### Hybrid RAG with Source Attribution
+
+Combines dense vector search, BM25 keyword retrieval,
+and Reciprocal Rank Fusion to generate answers
+supported by retrieved evidence.
+
+![Hybrid RAG](docs/screenshots/hybrid_rag.png)
+
+### Source Evidence and Traceability
+
+Retrieved passages are presented with citation
+identifiers and source metadata, allowing users
+to inspect the evidence behind generated answers.
+
+![Source evidence](docs/screenshots/source-evidence.png)
+
+### Execution Monitoring and Citation Validation
+
+The application exposes workflow execution information,
+request identifiers, latency metrics, citation checks,
+and dataset coverage validation.
+
+![Execution monitoring](docs/screenshots/monitoring.png)
+
+### Responsible AI and Automated Abstention
+
+When configured validation requirements are not
+satisfied, the system can withhold the generated
+answer and indicate that human review is required.
+
+This demonstrates a fail-closed safety mechanism
+rather than presenting an insufficiently supported
+response as reliable.
+
+![Automated abstention](docs/screenshots/abstention.png)
+
+### Continuous Integration and Software Engineering
+
+The project integrates automated testing, dependency
+checks, Docker configuration validation, and image
+construction through GitHub Actions.
+
+The initial GitHub Actions CI workflow completed
+successfully.
+
+![GitHub Actions CI](docs/screenshots/ci-pipeline.png)
+
 ## System Architecture
 
 ```mermaid
