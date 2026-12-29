@@ -2,7 +2,7 @@
 
 import os
 from collections.abc import Mapping
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 from pathlib import Path
 from urllib.parse import urlsplit
 
@@ -15,6 +15,10 @@ class Settings:
     embedding_model: str
     llm_model: str
     chunks_path: Path
+    qdrant_api_key: str | None = field(
+        default=None,
+        repr=False,
+    )
 
 
 def load_settings(
@@ -49,15 +53,31 @@ def load_settings(
 
         return url
 
+    qdrant_url = service_url(
+        "EKA_QDRANT_URL",
+        "http://localhost:6333",
+    )
+
+    qdrant_api_key = (
+        env.get("EKA_QDRANT_API_KEY", "").strip()
+        or None
+    )
+
+    if (
+        qdrant_api_key
+        and urlsplit(qdrant_url).scheme != "https"
+    ):
+        raise ValueError(
+            "Qdrant API key requires HTTPS"
+        )
+
     return Settings(
         ollama_url=service_url(
             "EKA_OLLAMA_URL",
             "http://localhost:11434",
         ),
-        qdrant_url=service_url(
-            "EKA_QDRANT_URL",
-            "http://localhost:6333",
-        ),
+        qdrant_url=qdrant_url,
+        qdrant_api_key=qdrant_api_key,
         collection=value(
             "EKA_QDRANT_COLLECTION",
             "enterprise_knowledge_nomic_v1",

@@ -17,6 +17,7 @@ from enterprise_knowledge.providers.base import (
     GenerationProvider,
 )
 from enterprise_knowledge.providers.ollama import OllamaProvider
+from enterprise_knowledge.providers.qdrant import query_points
 
 
 ROOT = Path(__file__).resolve().parents[3]
@@ -250,9 +251,9 @@ class HybridRetriever:
     def dense_search(
         self, vector, dataset, digest, limit=10
     ):
-        data = post_json(
-            f"{QDRANT}/collections/"
-            f"{COLLECTION}/points/query",
+        data = query_points(
+            QDRANT,
+            COLLECTION,
             {
                 "query": vector,
                 "filter": {
@@ -271,6 +272,7 @@ class HybridRetriever:
                 "with_payload": True,
                 "with_vector": False,
             },
+            api_key=SETTINGS.qdrant_api_key,
             timeout=30,
         )
 
