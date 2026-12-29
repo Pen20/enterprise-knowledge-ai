@@ -1,0 +1,77 @@
+"""Environment-based application configuration."""
+
+import os
+from collections.abc import Mapping
+from dataclasses import dataclass
+from pathlib import Path
+from urllib.parse import urlsplit
+
+
+@dataclass(frozen=True)
+class Settings:
+    ollama_url: str
+    qdrant_url: str
+    collection: str
+    embedding_model: str
+    llm_model: str
+    chunks_path: Path
+
+
+def load_settings(
+    root: Path,
+    environ: Mapping[str, str] | None = None,
+) -> Settings:
+    """Load configuration while preserving local defaults."""
+
+    env = os.environ if environ is None else environ
+
+    def value(name: str, default: str) -> str:
+        result = env.get(name, default).strip()
+
+        if not result:
+            raise ValueError(f"{name} must not be empty")
+
+        return result
+
+    def service_url(name: str, default: str) -> str:
+        url = value(name, default).rstrip("/")
+        parsed = urlsplit(url)
+
+        if (
+            parsed.scheme not in {"http", "https"}
+            or not parsed.hostname
+            or parsed.username is not None
+            or parsed.password is not None
+            or parsed.query
+            or parsed.fragment
+        ):
+            raise ValueError(f"Invalid service URL: {name}")
+
+        return url
+
+    return Settings(
+        ollama_url=service_url(
+            "EKA_OLLAMA_URL",
+            "http://localhost:11434",
+        ),
+        qdrant_url=service_url(
+            "EKA_QDRANT_URL",
+            "http://localhost:6333",
+        ),
+        collection=value(
+            "EKA_QDRANT_COLLECTION",
+            "enterprise_knowledge_nomic_v1",
+        ),
+        embedding_model=value(
+            "EKA_EMBED_MODEL",
+            "nomic-embed-text",
+        ),
+        llm_model=value(
+            "EKA_LLM_MODEL",
+            "qwen2.5:3b",
+        ),
+        chunks_path=Path(value(
+            "EKA_CHUNKS_PATH",
+            str(root / "data/derived/mvp_v1/chunks.jsonl"),
+        )),
+    )

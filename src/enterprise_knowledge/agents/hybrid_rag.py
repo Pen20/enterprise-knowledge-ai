@@ -11,16 +11,20 @@ import requests
 from langgraph.graph import END, START, StateGraph
 from rank_bm25 import BM25Okapi
 
+from enterprise_knowledge.config import load_settings
+
 
 ROOT = Path(__file__).resolve().parents[3]
-CHUNKS = ROOT / "data/derived/mvp_v1/chunks.jsonl"
+SETTINGS = load_settings(ROOT)
 
-OLLAMA = "http://localhost:11434"
-QDRANT = "http://localhost:6333"
+CHUNKS = SETTINGS.chunks_path
 
-COLLECTION = "enterprise_knowledge_nomic_v1"
-EMBED_MODEL = "nomic-embed-text"
-LLM_MODEL = "qwen2.5:3b"
+OLLAMA = SETTINGS.ollama_url
+QDRANT = SETTINGS.qdrant_url
+
+COLLECTION = SETTINGS.collection
+EMBED_MODEL = SETTINGS.embedding_model
+LLM_MODEL = SETTINGS.llm_model
 
 DATASETS = ("eu_ai_act", "nist_ai_600_1")
 
