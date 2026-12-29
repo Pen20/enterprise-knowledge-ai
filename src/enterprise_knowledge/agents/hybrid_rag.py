@@ -12,6 +12,11 @@ from langgraph.graph import END, START, StateGraph
 from rank_bm25 import BM25Okapi
 
 from enterprise_knowledge.config import load_settings
+from enterprise_knowledge.providers.base import (
+    EmbeddingProvider,
+    GenerationProvider,
+)
+from enterprise_knowledge.providers.ollama import OllamaProvider
 
 
 ROOT = Path(__file__).resolve().parents[3]
@@ -172,9 +177,30 @@ def select_exact_legal_chunks(
     return selected
 
 
+def create_ollama_provider():
+    """Construct the default local AI provider."""
+
+    return OllamaProvider(
+        url=OLLAMA,
+        embedding_model=EMBED_MODEL,
+        llm_model=LLM_MODEL,
+        post_json=post_json,
+        get=requests.get,
+    )
+
+
 class HybridRetriever:
 
-    def __init__(self):
+    def __init__(
+        self,
+        embedding_provider: EmbeddingProvider | None = None,
+    ):
+        self.embedding_provider = (
+            create_ollama_provider()
+            if embedding_provider is None
+            else embedding_provider
+        )
+
         with CHUNKS.open(encoding="utf-8") as handle:
             chunks = [
                 json.loads(line)
@@ -216,37 +242,10 @@ class HybridRetriever:
             self.bm25[dataset] = BM25Okapi(tokens)
 
     def model_digest(self):
-        response = requests.get(
-            f"{OLLAMA}/api/tags", timeout=30
-        )
-        response.raise_for_status()
-
-        for model in response.json()["models"]:
-            if model["name"] in {
-                EMBED_MODEL,
-                EMBED_MODEL + ":latest",
-            }:
-                return model["digest"]
-
-        raise RuntimeError("Embedding model not installed")
+        return self.embedding_provider.model_digest()
 
     def embed_query(self, query):
-        data = post_json(
-            f"{OLLAMA}/api/embed",
-            {
-                "model": EMBED_MODEL,
-                "input": "search_query: " + query,
-                "truncate": False,
-                "keep_alive": 0,
-            },
-        )
-
-        vector = data["embeddings"][0]
-
-        if len(vector) != 768:
-            raise ValueError("Invalid embedding dimensions")
-
-        return vector
+        return self.embedding_provider.embed_query(query)
 
     def dense_search(
         self, vector, dataset, digest, limit=10
@@ -387,7 +386,11 @@ class HybridRetriever:
         return evidence
 
 
-def generate_claims(question, evidence):
+def generate_claims(
+    question,
+    evidence,
+    provider: GenerationProvider | None = None,
+):
     context = [
         {
             "reference_id": item["reference_id"],
@@ -430,34 +433,16 @@ Evidence:
 {json.dumps(context, ensure_ascii=False)}
 """
 
-    result = post_json(
-        f"{OLLAMA}/api/generate",
-        {
-            "model": LLM_MODEL,
-            "prompt": prompt,
-            "format": "json",
-            "stream": False,
-            "keep_alive": 0,
-            "options": {
-                "temperature": 0,
-                "num_ctx": 4096,
-                "num_predict": 350,
-            },
-        },
-        timeout=600,
+    provider = (
+        create_ollama_provider()
+        if provider is None
+        else provider
     )
 
-    if result.get("done_reason") == "length":
-        return []
+    result = provider.generate_json(prompt)
 
-    try:
-        parsed = json.loads(result["response"])
-
-        if isinstance(parsed, dict):
-            return parsed.get("claims", [])
-
-    except (ValueError, KeyError, TypeError):
-        pass
+    if isinstance(result, dict):
+        return result.get("claims", [])
 
     return []
 
