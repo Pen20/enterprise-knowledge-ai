@@ -20,8 +20,18 @@ class Settings:
         repr=False,
     )
     generation_provider: str = "ollama"
+    embedding_provider: str = "ollama"
     aws_region: str = "eu-central-1"
     bedrock_llm_model: str = "openai.gpt-oss-20b-1:0"
+
+
+    @property
+    def embedding_dimensions(self) -> int:
+
+        if self.embedding_provider == "bedrock":
+            return 1024
+
+        return 768
 
 
 def load_settings(
@@ -82,7 +92,39 @@ def load_settings(
     if generation_provider not in {"ollama", "bedrock"}:
         raise ValueError("Invalid generation provider")
 
+    embedding_provider = value(
+        "EKA_EMBEDDING_PROVIDER",
+        "ollama",
+    ).lower()
+
+    if embedding_provider not in {"ollama", "bedrock"}:
+        raise ValueError("Invalid embedding provider")
+
+    default_collection = (
+        "enterprise_knowledge_titan_v1"
+        if embedding_provider == "bedrock"
+        else "enterprise_knowledge_nomic_v1"
+    )
+
+    collection = value(
+        "EKA_QDRANT_COLLECTION",
+        default_collection,
+    )
+
+    if (
+        embedding_provider == "bedrock"
+        and collection != "enterprise_knowledge_titan_v1"
+    ):
+        raise ValueError("Titan requires its dedicated collection")
+
+    if (
+        embedding_provider == "ollama"
+        and collection == "enterprise_knowledge_titan_v1"
+    ):
+        raise ValueError("Ollama cannot use the Titan collection")
+
     return Settings(
+        embedding_provider=embedding_provider,
         generation_provider=generation_provider,
         aws_region=value(
             "EKA_AWS_REGION",
@@ -98,10 +140,7 @@ def load_settings(
         ),
         qdrant_url=qdrant_url,
         qdrant_api_key=qdrant_api_key,
-        collection=value(
-            "EKA_QDRANT_COLLECTION",
-            "enterprise_knowledge_nomic_v1",
-        ),
+        collection=collection,
         embedding_model=value(
             "EKA_EMBED_MODEL",
             "nomic-embed-text",

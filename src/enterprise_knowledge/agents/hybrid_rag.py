@@ -214,6 +214,41 @@ def create_generation_provider():
     raise ValueError("Unsupported generation provider")
 
 
+def create_embedding_provider():
+
+    if SETTINGS.embedding_provider == "ollama":
+        return create_ollama_provider()
+
+    if SETTINGS.embedding_provider == "bedrock":
+
+        import boto3
+
+        from botocore.config import Config
+        from enterprise_knowledge.providers.titan import (
+            TitanEmbeddingProvider,
+        )
+
+        client = boto3.client(
+            "bedrock-runtime",
+            region_name=SETTINGS.aws_region,
+            config=Config(
+                connect_timeout=10,
+                read_timeout=120,
+                retries={
+                    "mode": "standard",
+                    "total_max_attempts": 1,
+                },
+            ),
+        )
+
+        return TitanEmbeddingProvider(
+            client=client,
+            region=SETTINGS.aws_region,
+        )
+
+    raise ValueError("Unsupported embedding provider")
+
+
 def create_ollama_provider():
     """Construct the default local AI provider."""
 
@@ -233,7 +268,7 @@ class HybridRetriever:
         embedding_provider: EmbeddingProvider | None = None,
     ):
         self.embedding_provider = (
-            create_ollama_provider()
+            create_embedding_provider()
             if embedding_provider is None
             else embedding_provider
         )
@@ -287,9 +322,42 @@ class HybridRetriever:
     def dense_search(
         self, vector, dataset, digest, limit=10
     ):
+        import math
+
+        dimensions = SETTINGS.embedding_dimensions
+
+        if (
+            not isinstance(vector, list)
+            or len(vector) != dimensions
+        ):
+            raise ValueError("Incompatible query vector dimensions")
+
+        for value in vector:
+
+            if (
+                type(value) not in {int, float}
+                or not math.isfinite(value)
+            ):
+                raise ValueError("Invalid query vector value")
+
+        if not any(vector):
+            raise ValueError("Zero query vector")
+
+        if not isinstance(digest, str) or not digest.strip():
+            raise ValueError("Missing embedding identity")
+
+        titan_fingerprint = digest.startswith(
+            "bedrock-config-sha256:"
+        )
+
+        if titan_fingerprint != (
+            SETTINGS.embedding_provider == "bedrock"
+        ):
+            raise ValueError("Embedding identity mismatch")
+
         data = query_points(
             QDRANT,
-            COLLECTION,
+            SETTINGS.collection,
             {
                 "query": vector,
                 "filter": {
@@ -327,8 +395,11 @@ class HybridRetriever:
 
             if (
                 original["dataset_id"] != dataset
+                or payload.get("dataset_id") != dataset
                 or original["chunk_sha256"]
                 != payload["chunk_sha256"]
+                or payload.get("embedding_model_digest") != digest
+                or payload.get("embedding_dimensions") != dimensions
             ):
                 raise ValueError(
                     "Qdrant payload integrity mismatch"
