@@ -215,10 +215,10 @@ def api(session, url, method, path, **kwargs):
     return data["result"]
 
 
-def ensure_payload_indexes(session, url):
+def ensure_payload_indexes(session, url, *, collection=COLLECTION):
     """Create missing keyword indexes without replacing existing ones."""
 
-    path = f"/collections/{COLLECTION}"
+    path = f"/collections/{collection}"
 
     required = (
         "dataset_id",
@@ -288,9 +288,14 @@ def batches(points):
         yield points[start:start + BATCH_SIZE]
 
 
-def verify_remote(session, url, points):
+def verify_remote(
+    session, url, points, *,
+    collection=COLLECTION,
+    dimensions=DIMENSIONS,
+    vector_validator=None,
+):
 
-    path = f"/collections/{COLLECTION}"
+    path = f"/collections/{collection}"
 
     info = api(
         session, url, "GET", path
@@ -299,7 +304,7 @@ def verify_remote(session, url, points):
     config = info["config"]["params"]["vectors"]
 
     require(
-        config["size"] == DIMENSIONS
+        config["size"] == dimensions
         and config["distance"].lower() == "cosine",
         "Remote collection configuration mismatch",
     )
@@ -354,7 +359,7 @@ def verify_remote(session, url, points):
             )
 
             vector = actual["vector"]
-            validate_vector(vector)
+            (vector_validator or validate_vector)(vector)
 
             source = original["vector"]
             norm = math.hypot(*source)
