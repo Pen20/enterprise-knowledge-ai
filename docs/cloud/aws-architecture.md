@@ -89,7 +89,7 @@ flowchart LR
 - 684 document chunks.
 - 529 EU AI Act chunks.
 - 155 NIST AI 600-1 chunks.
-- 422 passing Python unit tests.
+- 429 passing Python unit tests.
 - 11 passing mocked Terraform tests.
 
 The diagrams describe the target AWS architecture.
