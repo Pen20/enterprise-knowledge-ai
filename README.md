@@ -161,6 +161,15 @@ flowchart TD
     O --> C
 ```
 
+## AWS Cloud Architecture
+
+The project includes a cloud deployment architecture built
+around AWS ECS Fargate, Amazon Bedrock, Qdrant Cloud, Amazon
+ECR, S3, Terraform and GitHub Actions.
+
+See the [AWS architecture and deployment status](docs/cloud/aws-architecture.md)
+for infrastructure diagrams, security controls and validation status.
+
 ## Technology Stack
 
 | Layer | Technology |
@@ -487,3 +496,31 @@ Learning, Data Engineering, and MLOps.
 
 Portfolio: https://portfolio-motognon.mathcyx.com
 
+
+
+
+
+## Cloud Engineering and DevSecOps Validation
+
+### Cloud CI/CD and OIDC Authentication
+
+![Cloud CI/CD and OIDC Authentication](docs/screenshots/aws-cloud-ci.png)
+
+### Terraform Infrastructure Validation
+
+![Terraform Infrastructure Validation](docs/screenshots/aws-terraform-tests.png)
+
+### Python Regression Testing
+
+![Python Regression Testing](docs/screenshots/python-regression-tests.png)
+
+### AWS Deployment Readiness Assessment
+
+![AWS Deployment Readiness Assessment](docs/screenshots/aws-readiness.png)
+
+Both hardened v2 container images passed ECR OS package vulnerability scans. The API Python dependency audit passed. The frontend Python dependency vulnerability remains under review. Live Bedrock and ECS runtime validation is pending.
+
+## Copyright
+
+Copyright (c) 2026 Motognon Wastalas d'Assise Dogbalou.
+All rights reserved. See [LICENSE](LICENSE).
