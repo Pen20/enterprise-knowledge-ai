@@ -170,6 +170,73 @@ ECR, S3, Terraform and GitHub Actions.
 See the [AWS architecture and deployment status](docs/cloud/aws-architecture.md)
 for infrastructure diagrams, security controls and validation status.
 
+### End-to-End AWS Architecture
+
+```mermaid
+flowchart TD
+    U["Users"]
+
+    subgraph AWS["AWS Cloud - eu-central-1"]
+        subgraph VPC["Amazon VPC / ECS Fargate"]
+            ALB["Application Load Balancer / HTTPS"]
+            FE["Streamlit Frontend"]
+            API["FastAPI Backend"]
+            RAG["Hybrid RAG / LangGraph"]
+            CV["Citation Validation and Abstention"]
+
+            ALB --> FE
+            FE -->|"Private Service Discovery"| API
+            API --> RAG
+            RAG --> CV
+        end
+
+        BEDROCK["Amazon Bedrock - GPT-OSS / Titan"]
+        SM["AWS Secrets Manager"]
+        S3["Amazon S3 - Validated Corpus"]
+        ECR["Amazon ECR"]
+        IAM["AWS IAM / OIDC"]
+
+        RAG --> BEDROCK
+        SM -->|"ECS Secret Injection"| API
+        ECR -.-> FE
+        ECR -.-> API
+    end
+
+    U --> ALB
+
+    Q["Qdrant Cloud - Vector Database"]
+    RAG -->|"HTTPS"| Q
+
+    subgraph CICD["Engineering and DevSecOps"]
+        GH["GitHub Actions"]
+        TEST["Automated Tests"]
+        BUILD["Hardened Docker Builds"]
+        TF["Terraform Infrastructure as Code"]
+
+        GH --> TEST
+        TEST --> BUILD
+    end
+
+    GH -->|"OIDC"| IAM
+    S3 --> BUILD
+    BUILD --> ECR
+    TF -.-> VPC
+
+    classDef cloud fill:#fff3df,stroke:#e69500,color:#333
+    classDef ai fill:#e8f1ff,stroke:#3978c5,color:#333
+    classDef security fill:#e6f5eb,stroke:#27864b,color:#333
+
+    class ALB,BEDROCK,S3,ECR,TF cloud
+    class RAG,Q,API,FE ai
+    class IAM,SM,TEST,CV security
+```
+
+This diagram represents the target AWS deployment architecture.
+Local RAG, Qdrant Cloud retrieval, foundational AWS infrastructure,
+ECR publication and container integration have been validated.
+Live Bedrock inference, Titan migration and ECS runtime activation
+remain pending.
+
 ## Technology Stack
 
 | Layer | Technology |
