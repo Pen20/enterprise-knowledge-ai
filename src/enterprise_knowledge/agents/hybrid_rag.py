@@ -178,6 +178,42 @@ def select_exact_legal_chunks(
     return selected
 
 
+def create_generation_provider():
+    """Select the configured generation provider."""
+
+    if SETTINGS.generation_provider == "ollama":
+        return create_ollama_provider()
+
+    if SETTINGS.generation_provider == "bedrock":
+
+        import boto3
+
+        from botocore.config import Config
+        from enterprise_knowledge.providers.bedrock import (
+            BedrockGenerationProvider,
+        )
+
+        client = boto3.client(
+            "bedrock-runtime",
+            region_name=SETTINGS.aws_region,
+            config=Config(
+                connect_timeout=10,
+                read_timeout=120,
+                retries={
+                    "mode": "standard",
+                    "total_max_attempts": 1,
+                },
+            ),
+        )
+
+        return BedrockGenerationProvider(
+            client=client,
+            model_id=SETTINGS.bedrock_llm_model,
+        )
+
+    raise ValueError("Unsupported generation provider")
+
+
 def create_ollama_provider():
     """Construct the default local AI provider."""
 
@@ -436,7 +472,7 @@ Evidence:
 """
 
     provider = (
-        create_ollama_provider()
+        create_generation_provider()
         if provider is None
         else provider
     )

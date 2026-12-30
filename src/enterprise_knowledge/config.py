@@ -19,6 +19,9 @@ class Settings:
         default=None,
         repr=False,
     )
+    generation_provider: str = "ollama"
+    aws_region: str = "eu-central-1"
+    bedrock_llm_model: str = "openai.gpt-oss-20b-1:0"
 
 
 def load_settings(
@@ -71,7 +74,24 @@ def load_settings(
             "Qdrant API key requires HTTPS"
         )
 
+    generation_provider = value(
+        "EKA_GENERATION_PROVIDER",
+        "ollama",
+    ).lower()
+
+    if generation_provider not in {"ollama", "bedrock"}:
+        raise ValueError("Invalid generation provider")
+
     return Settings(
+        generation_provider=generation_provider,
+        aws_region=value(
+            "EKA_AWS_REGION",
+            "eu-central-1",
+        ),
+        bedrock_llm_model=value(
+            "EKA_BEDROCK_LLM_MODEL",
+            "openai.gpt-oss-20b-1:0",
+        ),
         ollama_url=service_url(
             "EKA_OLLAMA_URL",
             "http://localhost:11434",
