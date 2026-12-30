@@ -21,7 +21,7 @@ fi
 CONTEXT="$(mktemp -d)"
 trap 'rm -rf -- "$CONTEXT"' EXIT
 
-cp Dockerfile.cloud requirements.runtime.txt "$CONTEXT/"
+cp Dockerfile.cloud requirements.cloud-api.txt requirements.cloud-frontend.txt "$CONTEXT/"
 
 while IFS= read -r -d '' file; do
 

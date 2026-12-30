@@ -10,9 +10,12 @@ on:
       - "tests/unit/**"
       - ".streamlit/config.toml"
       - "Dockerfile.cloud"
+      - "requirements.cloud-api.txt"
+      - "requirements.cloud-frontend.txt"
       - "requirements.runtime.txt"
       - "requirements.ci.txt"
       - "scripts/build_cloud_images.sh"
+      - "scripts/test_cloud_images.sh"
       - ".github/workflows/cloud-publish.yml"
 
   workflow_dispatch:
@@ -241,6 +244,10 @@ jobs:
 
           print('FRONTEND CORPUS ISOLATION: VERIFIED')
           "
+
+      - name: Run isolated container integration tests
+        shell: bash
+        run: bash scripts/test_cloud_images.sh "$GITHUB_SHA"
 
       - name: Authenticate Docker to ECR
         shell: bash
