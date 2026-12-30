@@ -172,6 +172,16 @@ jobs:
           '
           done
 
+      - name: Authenticate to Docker Hardened Images
+        env:
+          DHI_USERNAME: ${{ vars.EKA_DHI_USERNAME }}
+          DHI_TOKEN: ${{ secrets.EKA_DHI_TOKEN }}
+        run: |
+          set -euo pipefail
+          test -n "$DHI_USERNAME"
+          test -n "$DHI_TOKEN"
+          printf '%s' "$DHI_TOKEN" | docker login dhi.io --username "$DHI_USERNAME" --password-stdin
+
       - name: Build cloud images
         shell: bash
         run: |
@@ -180,6 +190,10 @@ jobs:
           bash scripts/build_cloud_images.sh \
             "$CORPUS_PATH" \
             "$GITHUB_SHA"
+
+      - name: Logout from Docker Hardened Images
+        if: always()
+        run: docker logout dhi.io || true
 
       - name: Verify container security and corpus integrity
         shell: bash

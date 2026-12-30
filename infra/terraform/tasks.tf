@@ -83,7 +83,7 @@ resource "aws_ecs_task_definition" "service" {
     name      = each.key
     image     = "${aws_ecr_repository.service[each.key].repository_url}:${var.runtime_image_tag}"
     essential = true
-    user      = "appuser"
+    user      = "65532:65532"
 
     portMappings = [{
       containerPort = each.value.port

@@ -1,34 +1,44 @@
-FROM python:3.14-slim AS base
+FROM dhi.io/python@sha256:79fbc1264b8854c34c89be970b48b6b8295ebf486c5ba9922fe1eff6131d5fcc AS builder
 
-ENV PYTHONDONTWRITEBYTECODE=1 \
-    PYTHONUNBUFFERED=1 \
-    PIP_NO_CACHE_DIR=1 \
-    PYTHONPATH=/app/src:/app
+USER root
 
 WORKDIR /app
 
 COPY requirements.runtime.txt .
 
-RUN python -m pip install \
-    --no-cache-dir \
-    -r requirements.runtime.txt
+RUN python -m venv /opt/venv
 
-RUN useradd --create-home appuser
+RUN /opt/venv/bin/python -m pip install --no-cache-dir -r requirements.runtime.txt && /opt/venv/bin/python -m pip check
+
+RUN mkdir -p /cloud-corpus && chmod 0755 /cloud-corpus
+
+FROM dhi.io/python@sha256:e3668b9a7bdd4b949d7ca23e61f75f9b47f66754df69c2c98d6c465b91cc7c47 AS base
+
+ENV PYTHONDONTWRITEBYTECODE=1 \
+    PYTHONUNBUFFERED=1 \
+    PIP_NO_CACHE_DIR=1 \
+    PYTHONPATH=/app/src:/app \
+    PATH=/opt/venv/bin:$PATH
+
+WORKDIR /app
+
+COPY --from=builder /opt/venv /opt/venv
 
 COPY src/ ./src/
 COPY apps/ ./apps/
 
+ENTRYPOINT []
+
 FROM base AS api
 
-RUN mkdir -p /app/corpus && chmod 0755 /app/corpus
+COPY --from=builder /cloud-corpus /app/corpus
 
 COPY --chmod=0444 chunks.jsonl /app/corpus/chunks.jsonl
 
-RUN chmod 0755 /app/corpus && chmod 0444 /app/corpus/chunks.jsonl
 
 ENV EKA_CHUNKS_PATH=/app/corpus/chunks.jsonl
 
-USER appuser
+USER 65532:65532
 
 EXPOSE 8091
 
@@ -39,9 +49,9 @@ CMD ["python", "-m", "uvicorn", "apps.api.main:app", "--host", "0.0.0.0", "--por
 
 FROM base AS frontend
 
-COPY --chown=appuser:appuser .streamlit/config.toml /app/.streamlit/config.toml
+COPY --chown=65532:65532 .streamlit/config.toml /app/.streamlit/config.toml
 
-USER appuser
+USER 65532:65532
 
 EXPOSE 8501
 
