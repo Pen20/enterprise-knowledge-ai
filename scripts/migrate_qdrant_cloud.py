@@ -215,6 +215,73 @@ def api(session, url, method, path, **kwargs):
     return data["result"]
 
 
+def ensure_payload_indexes(session, url):
+    """Create missing keyword indexes without replacing existing ones."""
+
+    path = f"/collections/{COLLECTION}"
+
+    required = (
+        "dataset_id",
+        "embedding_model_digest",
+    )
+
+    info = api(
+        session, url, "GET", path
+    )
+
+    schema = info.get("payload_schema", {})
+
+    # Reject incompatible existing indexes before making changes.
+    for field in required:
+
+        if field in schema:
+
+            require(
+                schema[field]["data_type"] == "keyword",
+                f"Incompatible index type: {field}",
+            )
+
+    for field in required:
+
+        if field in schema:
+            print(f"Index already exists: {field}")
+            continue
+
+        result = api(
+            session,
+            url,
+            "PUT",
+            path + "/index",
+            params={"wait": "true"},
+            json={
+                "field_name": field,
+                "field_schema": "keyword",
+            },
+        )
+
+        require(
+            result.get("status") == "completed",
+            f"Index creation not confirmed: {field}",
+        )
+
+        print(f"Keyword index created: {field}")
+
+    info = api(
+        session, url, "GET", path
+    )
+
+    schema = info.get("payload_schema", {})
+
+    for field in required:
+
+        require(
+            schema.get(field, {}).get("data_type") == "keyword",
+            f"Missing required index: {field}",
+        )
+
+    print("PAYLOAD INDEXES: VERIFIED")
+
+
 def batches(points):
 
     for start in range(0, len(points), BATCH_SIZE):
@@ -347,11 +414,20 @@ def main():
         action="store_true",
     )
 
+    modes.add_argument(
+        "--ensure-indexes",
+        action="store_true",
+    )
+
     args = parser.parse_args()
 
     points = prepare_points(args.corpus_dir)
 
-    if not args.execute and not args.verify_only:
+    if not (
+        args.execute
+        or args.verify_only
+        or args.ensure_indexes
+    ):
 
         print("\nDRY RUN: PASSED")
         print("No cloud connection or data transfer.")
@@ -391,6 +467,12 @@ def main():
             verify_remote(session, url, points)
             return
 
+        if args.ensure_indexes:
+
+            verify_remote(session, url, points)
+            ensure_payload_indexes(session, url)
+            return
+
         existing = api(
             session, url, "GET", "/collections"
         )
@@ -421,6 +503,8 @@ def main():
             created is True,
             "Collection creation not confirmed",
         )
+
+        ensure_payload_indexes(session, url)
 
         uploaded = 0
 
