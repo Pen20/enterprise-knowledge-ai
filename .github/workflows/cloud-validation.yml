@@ -1,0 +1,66 @@
+name: Cloud Infrastructure Validation
+
+on:
+  push:
+    paths:
+      - "infra/terraform/**"
+      - "Dockerfile.cloud"
+      - "scripts/build_cloud_images.sh"
+      - ".github/workflows/cloud-validation.yml"
+
+  pull_request:
+
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: cloud-validation-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  terraform:
+    name: Terraform validation and offline tests
+
+    runs-on: ubuntu-latest
+
+    timeout-minutes: 15
+
+    defaults:
+      run:
+        working-directory: infra/terraform
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v6
+
+      - name: Install Terraform
+        uses: hashicorp/setup-terraform@v4
+        with:
+          terraform_version: "1.17.1"
+          terraform_wrapper: false
+
+      - name: Formatting
+        run: terraform fmt -check -recursive
+
+      - name: Initialize providers
+        run: terraform init -backend=false -input=false -lockfile=readonly
+
+      - name: Validate infrastructure
+        run: terraform validate -no-color
+
+      - name: Run mocked infrastructure tests
+        run: terraform test -no-color
+
+  cloud-build-script:
+    name: Cloud build script validation
+
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v6
+
+      - name: Validate shell syntax
+        run: bash -n scripts/build_cloud_images.sh
