@@ -8,7 +8,7 @@ locals {
   github_repository = "Pen20/enterprise-knowledge-ai"
   github_branch     = "feature/aws-cloud-deployment"
 
-  github_subject = "repo:${local.github_repository}:ref:refs/heads/${local.github_branch}"
+  github_subject = "repo:Pen20@79324087/enterprise-knowledge-ai@1512697183:ref:refs/heads/${local.github_branch}"
 
   corpus_sha256 = "58389d74fa93dfb75ef364114435a2d5847e4585c31452109bb277aa084eb233"
 

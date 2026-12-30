@@ -48,7 +48,7 @@ run "secure_artifacts_enabled" {
   assert {
     condition = (
       local.github_subject ==
-      "repo:Pen20/enterprise-knowledge-ai:ref:refs/heads/feature/aws-cloud-deployment"
+      "repo:Pen20@79324087/enterprise-knowledge-ai@1512697183:ref:refs/heads/feature/aws-cloud-deployment"
     )
 
     error_message = "GitHub trust must be restricted to the intended branch."
