@@ -88,7 +88,11 @@ have been successfully completed.
 
 All three cloud retrieval integration scenarios passed.
 
-Comparative local versus cloud evaluation remains pending.
+The comparative local versus cloud evaluation
+has been completed successfully.
+
+See [Local vs Cloud Retrieval Evaluation](retrieval-comparison.md)
+for the experimental design, metrics and results.
 
 Textual integrity checks do not constitute
 independent legal fidelity certification.
