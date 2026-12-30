@@ -68,7 +68,7 @@ resource "aws_vpc_security_group_ingress_rule" "https_clients" {
 resource "aws_lb_listener" "https" {
   count = local.services_enabled ? 1 : 0
 
-  load_balancer_arn = aws_lb.main.arn
+  load_balancer_arn = aws_lb.main[0].arn
 
   port            = 443
   protocol        = "HTTPS"
@@ -77,7 +77,7 @@ resource "aws_lb_listener" "https" {
 
   default_action {
     type             = "forward"
-    target_group_arn = aws_lb_target_group.frontend.arn
+    target_group_arn = aws_lb_target_group.frontend[0].arn
   }
 
   depends_on = [terraform_data.service_guard]
@@ -119,7 +119,7 @@ resource "aws_ecs_service" "api" {
   }
 
   service_registries {
-    registry_arn = aws_service_discovery_service.api.arn
+    registry_arn = aws_service_discovery_service.api[0].arn
   }
 
   depends_on = [
@@ -169,7 +169,7 @@ resource "aws_ecs_service" "frontend" {
   }
 
   load_balancer {
-    target_group_arn = aws_lb_target_group.frontend.arn
+    target_group_arn = aws_lb_target_group.frontend[0].arn
     container_name   = "frontend"
     container_port   = 8501
   }

@@ -38,19 +38,20 @@ run "validate_network" {
 
   assert {
     condition = (
-      aws_lb_target_group.frontend.port == 8501 &&
-      aws_lb_target_group.frontend.target_type == "ip"
+      length(aws_lb.main) == 0 &&
+      length(aws_lb_target_group.frontend) == 0
     )
 
-    error_message = "Invalid Fargate target configuration."
+    error_message = "Load balancing must remain disabled by default."
   }
 
   assert {
     condition = (
-      aws_service_discovery_private_dns_namespace.main.name == "eka.internal"
+      length(aws_service_discovery_private_dns_namespace.main) == 0 &&
+      length(aws_service_discovery_service.api) == 0
     )
 
-    error_message = "Unexpected private DNS namespace."
+    error_message = "Service discovery must remain disabled by default."
   }
 
   assert {
