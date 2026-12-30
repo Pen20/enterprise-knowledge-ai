@@ -1,0 +1,51 @@
+FROM python:3.14-slim AS base
+
+ENV PYTHONDONTWRITEBYTECODE=1 \
+    PYTHONUNBUFFERED=1 \
+    PIP_NO_CACHE_DIR=1 \
+    PYTHONPATH=/app/src:/app
+
+WORKDIR /app
+
+COPY requirements.runtime.txt .
+
+RUN python -m pip install \
+    --no-cache-dir \
+    -r requirements.runtime.txt
+
+RUN useradd --create-home appuser
+
+COPY src/ ./src/
+COPY apps/ ./apps/
+
+FROM base AS api
+
+RUN mkdir -p /app/corpus && chmod 0755 /app/corpus
+
+COPY --chmod=0444 chunks.jsonl /app/corpus/chunks.jsonl
+
+RUN chmod 0755 /app/corpus && chmod 0444 /app/corpus/chunks.jsonl
+
+ENV EKA_CHUNKS_PATH=/app/corpus/chunks.jsonl
+
+USER appuser
+
+EXPOSE 8091
+
+HEALTHCHECK --interval=30s --timeout=10s --retries=3 \
+    CMD ["python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8091/health', timeout=5)"]
+
+CMD ["python", "-m", "uvicorn", "apps.api.main:app", "--host", "0.0.0.0", "--port", "8091", "--workers", "1"]
+
+FROM base AS frontend
+
+COPY --chown=appuser:appuser .streamlit/config.toml /app/.streamlit/config.toml
+
+USER appuser
+
+EXPOSE 8501
+
+HEALTHCHECK --interval=30s --timeout=10s --retries=3 \
+    CMD ["python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8501/_stcore/health', timeout=5)"]
+
+CMD ["python", "-m", "streamlit", "run", "apps/web/streamlit_app.py", "--server.address", "0.0.0.0", "--server.port", "8501", "--server.headless", "true", "--browser.gatherUsageStats", "false"]
