@@ -11,16 +11,26 @@ import requests
 from langgraph.graph import END, START, StateGraph
 from rank_bm25 import BM25Okapi
 
+from enterprise_knowledge.config import load_settings
+from enterprise_knowledge.providers.base import (
+    EmbeddingProvider,
+    GenerationProvider,
+)
+from enterprise_knowledge.providers.ollama import OllamaProvider
+from enterprise_knowledge.providers.qdrant import query_points
+
 
 ROOT = Path(__file__).resolve().parents[3]
-CHUNKS = ROOT / "data/derived/mvp_v1/chunks.jsonl"
+SETTINGS = load_settings(ROOT)
 
-OLLAMA = "http://localhost:11434"
-QDRANT = "http://localhost:6333"
+CHUNKS = SETTINGS.chunks_path
 
-COLLECTION = "enterprise_knowledge_nomic_v1"
-EMBED_MODEL = "nomic-embed-text"
-LLM_MODEL = "qwen2.5:3b"
+OLLAMA = SETTINGS.ollama_url
+QDRANT = SETTINGS.qdrant_url
+
+COLLECTION = SETTINGS.collection
+EMBED_MODEL = SETTINGS.embedding_model
+LLM_MODEL = SETTINGS.llm_model
 
 DATASETS = ("eu_ai_act", "nist_ai_600_1")
 
@@ -168,9 +178,101 @@ def select_exact_legal_chunks(
     return selected
 
 
+def create_generation_provider():
+    """Select the configured generation provider."""
+
+    if SETTINGS.generation_provider == "ollama":
+        return create_ollama_provider()
+
+    if SETTINGS.generation_provider == "bedrock":
+
+        import boto3
+
+        from botocore.config import Config
+        from enterprise_knowledge.providers.bedrock import (
+            BedrockGenerationProvider,
+        )
+
+        client = boto3.client(
+            "bedrock-runtime",
+            region_name=SETTINGS.aws_region,
+            config=Config(
+                connect_timeout=10,
+                read_timeout=120,
+                retries={
+                    "mode": "standard",
+                    "total_max_attempts": 1,
+                },
+            ),
+        )
+
+        return BedrockGenerationProvider(
+            client=client,
+            model_id=SETTINGS.bedrock_llm_model,
+        )
+
+    raise ValueError("Unsupported generation provider")
+
+
+def create_embedding_provider():
+
+    if SETTINGS.embedding_provider == "ollama":
+        return create_ollama_provider()
+
+    if SETTINGS.embedding_provider == "bedrock":
+
+        import boto3
+
+        from botocore.config import Config
+        from enterprise_knowledge.providers.titan import (
+            TitanEmbeddingProvider,
+        )
+
+        client = boto3.client(
+            "bedrock-runtime",
+            region_name=SETTINGS.aws_region,
+            config=Config(
+                connect_timeout=10,
+                read_timeout=120,
+                retries={
+                    "mode": "standard",
+                    "total_max_attempts": 1,
+                },
+            ),
+        )
+
+        return TitanEmbeddingProvider(
+            client=client,
+            region=SETTINGS.aws_region,
+        )
+
+    raise ValueError("Unsupported embedding provider")
+
+
+def create_ollama_provider():
+    """Construct the default local AI provider."""
+
+    return OllamaProvider(
+        url=OLLAMA,
+        embedding_model=EMBED_MODEL,
+        llm_model=LLM_MODEL,
+        post_json=post_json,
+        get=requests.get,
+    )
+
+
 class HybridRetriever:
 
-    def __init__(self):
+    def __init__(
+        self,
+        embedding_provider: EmbeddingProvider | None = None,
+    ):
+        self.embedding_provider = (
+            create_embedding_provider()
+            if embedding_provider is None
+            else embedding_provider
+        )
+
         with CHUNKS.open(encoding="utf-8") as handle:
             chunks = [
                 json.loads(line)
@@ -212,44 +314,50 @@ class HybridRetriever:
             self.bm25[dataset] = BM25Okapi(tokens)
 
     def model_digest(self):
-        response = requests.get(
-            f"{OLLAMA}/api/tags", timeout=30
-        )
-        response.raise_for_status()
-
-        for model in response.json()["models"]:
-            if model["name"] in {
-                EMBED_MODEL,
-                EMBED_MODEL + ":latest",
-            }:
-                return model["digest"]
-
-        raise RuntimeError("Embedding model not installed")
+        return self.embedding_provider.model_digest()
 
     def embed_query(self, query):
-        data = post_json(
-            f"{OLLAMA}/api/embed",
-            {
-                "model": EMBED_MODEL,
-                "input": "search_query: " + query,
-                "truncate": False,
-                "keep_alive": 0,
-            },
-        )
-
-        vector = data["embeddings"][0]
-
-        if len(vector) != 768:
-            raise ValueError("Invalid embedding dimensions")
-
-        return vector
+        return self.embedding_provider.embed_query(query)
 
     def dense_search(
         self, vector, dataset, digest, limit=10
     ):
-        data = post_json(
-            f"{QDRANT}/collections/"
-            f"{COLLECTION}/points/query",
+        import math
+
+        dimensions = SETTINGS.embedding_dimensions
+
+        if (
+            not isinstance(vector, list)
+            or len(vector) != dimensions
+        ):
+            raise ValueError("Incompatible query vector dimensions")
+
+        for value in vector:
+
+            if (
+                type(value) not in {int, float}
+                or not math.isfinite(value)
+            ):
+                raise ValueError("Invalid query vector value")
+
+        if not any(vector):
+            raise ValueError("Zero query vector")
+
+        if not isinstance(digest, str) or not digest.strip():
+            raise ValueError("Missing embedding identity")
+
+        titan_fingerprint = digest.startswith(
+            "bedrock-config-sha256:"
+        )
+
+        if titan_fingerprint != (
+            SETTINGS.embedding_provider == "bedrock"
+        ):
+            raise ValueError("Embedding identity mismatch")
+
+        data = query_points(
+            QDRANT,
+            SETTINGS.collection,
             {
                 "query": vector,
                 "filter": {
@@ -268,6 +376,7 @@ class HybridRetriever:
                 "with_payload": True,
                 "with_vector": False,
             },
+            api_key=SETTINGS.qdrant_api_key,
             timeout=30,
         )
 
@@ -286,8 +395,11 @@ class HybridRetriever:
 
             if (
                 original["dataset_id"] != dataset
+                or payload.get("dataset_id") != dataset
                 or original["chunk_sha256"]
                 != payload["chunk_sha256"]
+                or payload.get("embedding_model_digest") != digest
+                or payload.get("embedding_dimensions") != dimensions
             ):
                 raise ValueError(
                     "Qdrant payload integrity mismatch"
@@ -383,7 +495,11 @@ class HybridRetriever:
         return evidence
 
 
-def generate_claims(question, evidence):
+def generate_claims(
+    question,
+    evidence,
+    provider: GenerationProvider | None = None,
+):
     context = [
         {
             "reference_id": item["reference_id"],
@@ -426,34 +542,16 @@ Evidence:
 {json.dumps(context, ensure_ascii=False)}
 """
 
-    result = post_json(
-        f"{OLLAMA}/api/generate",
-        {
-            "model": LLM_MODEL,
-            "prompt": prompt,
-            "format": "json",
-            "stream": False,
-            "keep_alive": 0,
-            "options": {
-                "temperature": 0,
-                "num_ctx": 4096,
-                "num_predict": 350,
-            },
-        },
-        timeout=600,
+    provider = (
+        create_generation_provider()
+        if provider is None
+        else provider
     )
 
-    if result.get("done_reason") == "length":
-        return []
+    result = provider.generate_json(prompt)
 
-    try:
-        parsed = json.loads(result["response"])
-
-        if isinstance(parsed, dict):
-            return parsed.get("claims", [])
-
-    except (ValueError, KeyError, TypeError):
-        pass
+    if isinstance(result, dict):
+        return result.get("claims", [])
 
     return []
 

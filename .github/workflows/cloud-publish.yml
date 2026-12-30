@@ -1,0 +1,311 @@
+name: Cloud Image Publication
+
+on:
+  push:
+    branches:
+      - feature/aws-cloud-deployment
+    paths:
+      - "src/**"
+      - "apps/**"
+      - "tests/unit/**"
+      - ".streamlit/config.toml"
+      - "Dockerfile.cloud"
+      - "requirements.cloud-api.txt"
+      - "requirements.cloud-frontend.txt"
+      - "requirements.runtime.txt"
+      - "requirements.ci.txt"
+      - "scripts/build_cloud_images.sh"
+      - "scripts/test_cloud_images.sh"
+      - ".github/workflows/cloud-publish.yml"
+
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: cloud-publish-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+
+  validation:
+
+    name: Cloud publication quality gate
+
+    runs-on: ubuntu-latest
+
+    timeout-minutes: 20
+
+    env:
+      PYTHONPATH: "src:."
+      PYTHONDONTWRITEBYTECODE: "1"
+
+    steps:
+
+      - name: Checkout repository
+        uses: actions/checkout@v6
+
+      - name: Setup Python
+        uses: actions/setup-python@v7
+        with:
+          python-version: "3.14"
+          cache: pip
+          cache-dependency-path: requirements.ci.txt
+
+      - name: Install dependencies
+        run: python -m pip install -r requirements.ci.txt
+
+      - name: Check dependencies
+        run: python -m pip check
+
+      - name: Validate code
+        run: python -m compileall -q src apps scripts tests
+
+      - name: Run unit tests
+        run: python -m pytest tests/unit -q
+
+  publish:
+
+    name: Publish immutable cloud images
+
+    needs: validation
+
+    if: >-
+      vars.EKA_PUBLISH_ENABLED == 'true' &&
+      github.ref == 'refs/heads/feature/aws-cloud-deployment'
+
+    runs-on: ubuntu-latest
+
+    timeout-minutes: 30
+
+    permissions:
+      contents: read
+      id-token: write
+
+    env:
+      AWS_REGION: eu-central-1
+      AWS_PAGER: ""
+      ARTIFACT_BUCKET: ${{ vars.EKA_ARTIFACT_BUCKET }}
+      API_ECR: ${{ vars.EKA_API_ECR_URL }}
+      FRONTEND_ECR: ${{ vars.EKA_FRONTEND_ECR_URL }}
+      CORPUS_SHA256: "58389d74fa93dfb75ef364114435a2d5847e4585c31452109bb277aa084eb233"
+
+    steps:
+
+      - name: Checkout repository
+        uses: actions/checkout@v6
+
+      - name: Configure AWS credentials using OIDC
+        uses: aws-actions/configure-aws-credentials@v6.3.3
+        with:
+          role-to-assume: ${{ vars.EKA_AWS_ROLE_ARN }}
+          aws-region: eu-central-1
+          role-session-name: eka-${{ github.run_id }}
+          role-duration-seconds: 3600
+
+      - name: Verify artifact and registry configuration
+        shell: bash
+        run: |
+          set -euo pipefail
+
+          test -n "$ARTIFACT_BUCKET"
+
+          ACCOUNT=$(aws sts get-caller-identity \
+            --query Account \
+            --output text)
+
+          REGISTRY="${ACCOUNT}.dkr.ecr.eu-central-1.amazonaws.com"
+
+          test "$API_ECR" = \
+            "$REGISTRY/enterprise-knowledge-ai-dev/api"
+
+          test "$FRONTEND_ECR" = \
+            "$REGISTRY/enterprise-knowledge-ai-dev/frontend"
+
+          echo "ECR_REGISTRY=$REGISTRY" >> "$GITHUB_ENV"
+
+          echo "ARTIFACT AND REGISTRY CONFIGURATION: PASSED"
+
+      - name: Download validated corpus
+        shell: bash
+        run: |
+          set -euo pipefail
+
+          mkdir -p "$RUNNER_TEMP/eka-corpus"
+
+          CORPUS="$RUNNER_TEMP/eka-corpus/chunks.jsonl"
+
+          aws s3api get-object \
+            --bucket "$ARTIFACT_BUCKET" \
+            --key "corpus/$CORPUS_SHA256/chunks.jsonl" \
+            --checksum-mode ENABLED \
+            "$CORPUS" >/dev/null
+
+          printf '%s  %s\n' "$CORPUS_SHA256" "$CORPUS" |
+            sha256sum --check
+
+          echo "CORPUS_PATH=$CORPUS" >> "$GITHUB_ENV"
+
+      - name: Protect immutable image tags
+        shell: bash
+        run: |
+          set -euo pipefail
+
+          for SERVICE in api frontend
+          do
+            aws ecr batch-get-image \
+              --repository-name "enterprise-knowledge-ai-dev/$SERVICE" \
+              --image-ids imageTag="$GITHUB_SHA" \
+              --output json |
+            python -c '
+          import json
+          import sys
+
+          result = json.load(sys.stdin)
+
+          assert not result.get("images"), "Immutable tag already exists"
+
+          failures = result.get("failures", [])
+
+          assert len(failures) == 1
+          assert failures[0]["failureCode"] == "ImageNotFound"
+
+          print("New immutable tag: VERIFIED")
+          '
+          done
+
+      - name: Authenticate to Docker Hardened Images
+        env:
+          DHI_USERNAME: ${{ vars.EKA_DHI_USERNAME }}
+          DHI_TOKEN: ${{ secrets.EKA_DHI_TOKEN }}
+        run: |
+          set -euo pipefail
+          test -n "$DHI_USERNAME"
+          test -n "$DHI_TOKEN"
+          printf '%s' "$DHI_TOKEN" | docker login dhi.io --username "$DHI_USERNAME" --password-stdin
+
+      - name: Build cloud images
+        shell: bash
+        run: |
+          set -euo pipefail
+
+          bash scripts/build_cloud_images.sh \
+            "$CORPUS_PATH" \
+            "$GITHUB_SHA"
+
+      - name: Logout from Docker Hardened Images
+        if: always()
+        run: docker logout dhi.io || true
+
+      - name: Verify container security and corpus integrity
+        shell: bash
+        run: |
+          set -euo pipefail
+
+          for SERVICE in api frontend
+          do
+            IMAGE="enterprise-knowledge-$SERVICE:$GITHUB_SHA"
+
+            test "$(docker image inspect \
+              --format '{{.Os}}/{{.Architecture}}' \
+              "$IMAGE")" = "linux/amd64"
+
+            docker run --rm --network none \
+              --entrypoint python \
+              "$IMAGE" \
+              -c "import os; assert os.getuid() != 0"
+
+          done
+
+          docker run --rm --network none \
+            --entrypoint python \
+            "enterprise-knowledge-api:$GITHUB_SHA" \
+            -c "
+          import hashlib
+          from pathlib import Path
+
+          path = Path('/app/corpus/chunks.jsonl')
+
+          assert hashlib.sha256(path.read_bytes()).hexdigest() == '$CORPUS_SHA256'
+
+          assert len(path.read_text().splitlines()) == 684
+
+          print('API CORPUS: VERIFIED')
+          "
+
+          docker run --rm --network none \
+            --entrypoint python \
+            "enterprise-knowledge-frontend:$GITHUB_SHA" \
+            -c "
+          from pathlib import Path
+
+          assert not Path('/app/corpus/chunks.jsonl').exists()
+
+          print('FRONTEND CORPUS ISOLATION: VERIFIED')
+          "
+
+      - name: Run isolated container integration tests
+        shell: bash
+        run: bash scripts/test_cloud_images.sh "$GITHUB_SHA"
+
+      - name: Authenticate Docker to ECR
+        shell: bash
+        run: |
+          set -euo pipefail
+
+          aws ecr get-login-password \
+            --region "$AWS_REGION" |
+          docker login \
+            --username AWS \
+            --password-stdin "$ECR_REGISTRY"
+
+      - name: Publish application images
+        shell: bash
+        run: |
+          set -euo pipefail
+
+          docker tag \
+            "enterprise-knowledge-api:$GITHUB_SHA" \
+            "$API_ECR:$GITHUB_SHA"
+
+          docker tag \
+            "enterprise-knowledge-frontend:$GITHUB_SHA" \
+            "$FRONTEND_ECR:$GITHUB_SHA"
+
+          docker push "$API_ECR:$GITHUB_SHA"
+
+          docker push "$FRONTEND_ECR:$GITHUB_SHA"
+
+      - name: Verify remote images and record digests
+        shell: bash
+        run: |
+          set -euo pipefail
+
+          echo "### Published cloud images" >> "$GITHUB_STEP_SUMMARY"
+
+          for SERVICE in api frontend
+          do
+            DIGEST=$(aws ecr batch-get-image \
+              --repository-name "enterprise-knowledge-ai-dev/$SERVICE" \
+              --image-ids imageTag="$GITHUB_SHA" \
+              --query 'images[0].imageId.imageDigest' \
+              --output text)
+
+            [[ "$DIGEST" =~ ^sha256:[a-f0-9]{64}$ ]]
+
+            echo "$SERVICE: $DIGEST"
+
+            echo "- $SERVICE: $DIGEST" >> "$GITHUB_STEP_SUMMARY"
+          done
+
+          echo "Immutable tag: $GITHUB_SHA" >> "$GITHUB_STEP_SUMMARY"
+
+          echo "CLOUD IMAGE PUBLICATION: PASSED"
+
+      - name: Logout from ECR
+        if: always()
+        run: |
+          if [ -n "${ECR_REGISTRY:-}" ]; then
+            docker logout "$ECR_REGISTRY"
+          fi
